@@ -13,10 +13,11 @@
     },
     {
       "name": "Giáp Lửa",
-      "health": 64,
+      "health": 100,
       "attacks": [
-        "Cú đấm",
-        "Ba cột lửa"
+        "slam",
+        "punch",
+        "forge-burst"
       ],
       "result": "25 HSK · free"
     },
@@ -24,18 +25,18 @@
       "name": "Giám Tinh",
       "health": 100,
       "attacks": [
-        "Đạn cao",
-        "Song tuyến"
+        "astral-lanes",
+        "crystal"
       ],
       "result": "25 HSK · free"
     },
     {
       "name": "Guardian Cổ Đại",
-      "health": 74,
+      "health": 68,
       "attacks": [
-        "Sóng đất",
-        "Đá trồi",
-        "Đạn cao"
+        "punch",
+        "eruption",
+        "slam"
       ],
       "result": "25 HSK · free"
     },

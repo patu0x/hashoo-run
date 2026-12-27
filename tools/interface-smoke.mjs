@@ -37,7 +37,7 @@ try {
   assert.equal(await page.locator('.guide kbd').count(), 6);
   await button(page, 'Quay lại').click();
   await button(page, 'Cài đặt').click();
-  const toggle = page.getByRole('checkbox');
+  const toggle = page.getByLabel('Giảm chuyển động trong menu và intro');
   await toggle.check();
   assert.ok(await page.locator('#runner').evaluate(node => node.classList.contains('reduced-motion')));
   await toggle.uncheck();
@@ -82,7 +82,8 @@ try {
   await page.keyboard.down('ArrowRight');
   await page.locator('#boss-hud').waitFor({ state: 'visible' });
   await page.keyboard.up('ArrowRight');
-  await page.locator('#boss-windup').waitFor({ state: 'visible' });
+  assert.ok(await page.locator('#boss-health').evaluate(bar => bar.value) > 0);
+  assert.equal(await page.locator('#boss-callout, #boss-windup').count(), 0);
   await shot(page, 'boss-hud');
   await leave(page);
   await page.getByLabel('Màn chơi tự do').selectOption('chapter:0');

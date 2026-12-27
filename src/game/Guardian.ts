@@ -18,11 +18,6 @@ export const bossProfiles: Record<BossId, BossProfile> = {
   'astral-sentinel': { name: 'Giám Tinh', texture: 'astral-sentinel-poses', hp: 330, recovery: 1.96, bonus: 3,
     punchReach: 108, moves: ['crystal', 'eruption', 'astral-lanes', 'astral-lanes'] },
 };
-export const moveLabels: Record<GuardianMove, string> = {
-  slam: 'Sóng đất · Nhảy', crystal: 'Đạn cao · Cúi', punch: 'Cú đấm · Lùi khỏi vùng đỏ', eruption: 'Đá trồi · Rời ô cam',
-  'forge-burst': 'Ba cột lửa · Ra khỏi vùng sáng', 'astral-lanes': 'Song tuyến · Cúi rồi nhảy',
-};
-
 export class Guardian {
   hp: number;
   phase: GuardianPhase = 'waiting';

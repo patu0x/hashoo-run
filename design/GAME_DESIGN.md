@@ -3,6 +3,8 @@
 
 ## Hướng thử nghiệm sau vertical slice
 
+**Tín hiệu trước đòn.** HUD boss chỉ hiện tên và thanh HP. Dùng tư thế và ánh sáng trên boss để phân biệt đòn, dấu tia nhỏ trên mặt đất cho đá hoặc lửa trồi và tiếng lấy đà chung khi có âm thanh. Thời điểm ra đòn và cửa sổ phản công vẫn theo thông số từng chiêu.
+
 **Hành trình sáu màn hiện hành.** Rừng cổ → Tàn tích Hoàng hôn → Hang Pha Lê → Đầm Sương → Lò Rèn Tro → Đài Thiên Văn. Ba boss chặn cổng ở màn 3, 5 và 6. Độ khó của quái thường tăng đến màn 3. Chơi tự do có thể chọn từng màn, đấu riêng với từng boss hoặc đi cả hành trình. Qua cổng giữ nguyên HP, HSK và năng lượng. Luật lưu điểm hiện hành nằm trong [HSK_SCORING.md](HSK_SCORING.md).
 
 **Giáp Lửa và Giám Tinh.** Ba cột lửa của Giáp Lửa báo trước 1,28 giây. Hai vùng trúng liền kề cách nhau đủ để Hashoo đứng giữa. Sau đòn, giáp hở 2,3 giây. Giám Tinh dùng Song tuyến, đạn cao đi trước và sóng đất theo sau 0,53 giây. Mỗi boss rơi 25 HSK vật lý sau khi bị hạ. Các đoạn về hành trình ba màn bên dưới mô tả bản thử trước.

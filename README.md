@@ -19,6 +19,10 @@ Mở http://127.0.0.1:5173 và nhập tên. **Xếp hạng** dùng cùng tuyến
 
 Lần đầu chọn **Xếp hạng** sẽ mở intro sáu cảnh dài 24 giây. Chọn **Bỏ qua** để vào chơi ngay hoặc **Xem lại câu chuyện** từ menu. Các lượt sau vào thẳng gameplay. **Cài đặt** có tùy chọn giảm chuyển động trong menu và intro.
 
+Trên điện thoại, hãy xoay ngang để chơi. Khung game tự lấp vùng hiển thị ngang. Tay trái di chuyển và cúi, tay phải nhảy, đánh và dùng chiêu. Bạn có thể giữ nút bằng hai ngón cùng lúc hoặc trượt sang nút bên cạnh trong cùng cụm. Dùng nút **Toàn màn hình** nếu trình duyệt hỗ trợ. Khi xoay dọc giữa lượt, game tạm dừng để bạn tiếp tục sau khi xoay ngang lại.
+
+HUD boss chỉ hiện tên và thanh máu. Đọc tư thế, ánh sáng trên boss và tia ở mặt đất để né đòn. Bộ trộn nhạc và hiệu ứng đọc WAV từ `assets/audio/`. Bản hiện tại chưa có tệp âm thanh cục bộ. [Danh sách tệp cần nhập](assets/audio/README.md).
+
 Quái thường rơi đúng 3 HSK, chỉ cộng khi nhặt. Cứ hai quái bị hạ sẽ rơi một viên năng lượng, nhặt được cộng 25 vào thanh năng lượng chung. Đánh gần trúng quái cộng thêm 4 năng lượng. Bảng xếp hạng lưu kỷ lục HSK theo tên trên thiết bị và lọc theo phiên bản cân bằng hiện hành.
 
 Quái đổi màu trước khi ra đòn. Sát thương, HP và tốc độ báo đòn của quái tăng đến Hang Pha Lê. Quái bị hạ có 18% cơ hội rơi vật phẩm hồi 20 HP. Guardian dùng sóng đất, đạn cao, đấm và đá trồi. Giáp Lửa có ba cột lửa với khoảng đứng an toàn giữa cột và hở giáp 2,3 giây sau đòn. Với Song tuyến của Giám Tinh, cúi qua đạn cao rồi nhảy qua sóng đất. Đánh gần gây 18, chưởng gây 26, tuyệt chiêu gây 64 trước giảm giáp. Hạ mỗi boss mở cổng và rơi 25 HSK để nhặt.
@@ -37,6 +41,8 @@ npm.cmd run check:assets
 Khi dev server đang chạy, `npm.cmd run test:runner` thử toàn tuyến xếp hạng trên Edge và ghi kết quả vào `artifacts/campaign/`. `npm.cmd run test:expansion` thử chọn màn và đấu boss riêng, ghi vào `artifacts/six-chapters/`. `npm.cmd run test:browser` kiểm riêng trang asset preview. Playwright mô phỏng kích thước và cảm ứng mobile.
 
 `node tools/interface-smoke.mjs` kiểm tra menu, intro, HUD và thao tác trên mobile ngang. Ảnh và báo cáo nằm trong `artifacts/interface/`.
+
+`node tools/mobile-smoke.mjs` kiểm tra đổi hướng, nhảy bằng hai ngón, xoay màn và khung hiển thị của sáu bản đồ. Ảnh và báo cáo nằm trong `artifacts/mobile-layout/`.
 
 Nguồn sprite tạo bằng công cụ imagegen tích hợp được lưu trong `assets/source/hashoo-run-generated-v1.png`; prompt/provenance đi kèm. Không cần API key, tài khoản, backend hoặc publish để mở preview. Không có nhạc/SFX trong bản này.
 

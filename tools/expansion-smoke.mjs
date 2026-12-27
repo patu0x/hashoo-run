@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { playBoss } from './play-boss.mjs';
+import { observeBoss, playBoss } from './play-boss.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const output = 'artifacts/six-chapters';
@@ -13,6 +13,7 @@ let page;
 async function load(context, selection, name = 'Linh') {
   if (page && !page.isClosed()) await page.close();
   page = await context.newPage();
+  if (selection.startsWith('boss:')) await observeBoss(page);
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) errors.push('HTTP ' + response.status() + ' ' + response.url()); });

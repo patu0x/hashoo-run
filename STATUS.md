@@ -1,3 +1,18 @@
+# HUD boss và tích hợp âm thanh — 27/12/2026
+
+- HUD của ba boss chỉ hiện tên và máu. Đã bỏ tên chiêu, hướng dẫn né, đồng hồ đếm ngược và dải vùng báo đòn lớn. Boss đổi tư thế và ánh sáng khi lấy đà, chỉ còn tia nhỏ trên đất ở các vị trí sắp trồi đá hoặc lửa. Điểm HSK và sát thương giữ nguyên theo luật hiện hành.
+- Đã nối trình phát Web Audio vào menu, intro, gameplay và trận boss, cùng các sự kiện nhảy, vung đòn, trúng đòn, nhặt đồ, chưởng, tuyệt chiêu và báo lấy đà. Tùy chỉnh âm lượng nhạc, hiệu ứng và tắt tiếng chỉ hiện sau khi có WAV trong dự án.
+- Sound đã tạo các bản âm thanh nguồn. Phiên Codex này thiếu công cụ tải tệp Sound về workspace nên các WAV vẫn thiếu và bản build hiện im lặng. Chưa kiểm âm lượng hay độ liền mạch của vòng nhạc. [Danh sách tệp](assets/audio/README.md).
+- Build và 27 test logic đạt. Edge thử lại cả ba trận đấu riêng với HUD rút gọn, mỗi trận hạ boss và nhặt đủ 25 HSK. Ca kiểm tra hiệu ứng đánh gần ở Lò Rèn cũng đạt. [Báo cáo](artifacts/six-chapters/report.json).
+
+# Khung hình và điều khiển mobile — 27/12/2026
+
+- Sửa vệt chém và hiệu ứng va chạm ở Lò Rèn Tro. Sprite hiệu ứng tự hết hạn ngay cả khi hoạt ảnh bị ngắt. Tạm dừng và chuyển màn dọn các hiệu ứng đang hiện. Bài kiểm tra Edge đã tái hiện vệt bị giữ khi tạm dừng và kiểm tra lại bằng phím thật. [Sau đòn đánh](artifacts/combat-effects/forge-after.png).
+- Tách tán hoa và di tích từ lớp gần của Rừng cổ. Tán bám mép trên, phần di tích bám cao độ mặt đất và cả hai cuộn ngang. Gợi ý gameplay chỉ hiện khi cả dòng nằm trong khung. Thông báo HSK nhặt liên tiếp gộp số đồng thực sự thu hồi vào một dòng.
+- Mobile ngang dùng toàn vùng hiển thị. Camera mở rộng theo chiều ngang và giữ cao độ cùng tỷ lệ sprite. Khung desktop giữ 16:9 theo chiều rộng hoặc chiều cao khả dụng. Điện thoại dựng dọc thấy yêu cầu xoay ngang. Khi xoay dọc giữa lượt, game tạm dừng. Nút toàn màn hình gốc hiện khi trình duyệt hỗ trợ API.
+- Nút cảm ứng bán trong suốt và hiện trạng thái giữ. Tay trái điều khiển di chuyển và cúi. Tay phải điều khiển đánh, nhảy và chiêu. Hỗ trợ hai ngón đồng thời và chuyển nút khi trượt trong cùng cụm.
+- 27 test logic đạt và build thành công. Edge mô phỏng 844×390 đã lấp khung ở cả sáu màn, trượt đổi hướng và vượt khe bằng hai ngón với 100 HP. Đã thử mở và thoát toàn màn hình, cùng màn nhắc xoay và tạm dừng ở 390×844. Chưa thử thao tác trên điện thoại thật. [Ảnh và báo cáo](artifacts/mobile-layout/report.json).
+
 # Giao diện và intro — 27/12/2026
 
 - Menu dùng nền rừng riêng, hoạt ảnh đứng của Hashoo, nút Xếp hạng vàng, chọn màn tự do, bảng xếp hạng local, hướng dẫn, bộ sưu tập trang phục hiện dùng và cài đặt giảm chuyển động. HUD đặt HP và năng lượng cạnh avatar, HSK ở giữa, quãng đường và tạm dừng bên phải. Cảnh báo đòn nằm cùng thanh máu boss. Màn kết quả dùng HSK làm số chính và hiện riêng quãng đường, quái, boss và combo.

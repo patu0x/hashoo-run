@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Fullscreen enters and exits after a screen tap when supported.",
+    "Canvas fills 844×390 at original sprite proportions. Dragging switches direction and two thumbs can jump a gap without damage.",
+    "Turning upright blocks input and pauses the run. Rotation back allows the same run to resume.",
+    "Landscape canvas fills the viewport on all six maps."
+  ],
+  "errors": []
+}

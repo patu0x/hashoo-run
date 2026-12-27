@@ -97,9 +97,13 @@ export function playIntro(parent: HTMLElement, reduced: boolean, onFinish: () =>
   parent.replaceChildren(sequence);
   skip.focus({ preventScroll: true });
 
-  const start = performance.now();
+  let lastUpdate = performance.now();
+  let elapsed = 0;
   const updateShot = () => {
-    const index = Math.floor((performance.now() - start) / shotTime);
+    const now = performance.now();
+    if (!document.hidden && !parent.closest('[inert]')) elapsed += now - lastUpdate;
+    lastUpdate = now;
+    const index = Math.floor(elapsed / shotTime);
     if (index >= shots.length) {
       finish();
     } else if (index !== current) {

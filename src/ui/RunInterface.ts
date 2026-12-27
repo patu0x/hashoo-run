@@ -3,12 +3,13 @@ import type { Runner } from '../game/Runner';
 import type { RunRecord } from '../game/types';
 import { cleanNickname } from '../game/types';
 import { BALANCE } from '../game/balance';
-import { bossProfiles, moveLabels } from '../game/Guardian';
+import { bossProfiles } from '../game/Guardian';
 import { chapterBoss, chapters, RANKED_VERSION } from '../game/Campaign';
 import type { Mode } from '../game/Campaign';
 import { nicknameKey, rankPlayers, rankRecords, RunStorage } from '../systems/Storage';
 import type { Period } from '../systems/Storage';
 import { playIntro } from './IntroSequence';
+import type { GameAudio } from '../systems/GameAudio';
 
 const query = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id)! as T;
 const format = new Intl.NumberFormat('vi-VN');
@@ -33,7 +34,8 @@ export class RunInterface {
   private introSeen = false;
   private reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  constructor(private readonly begin: (name: string, mode: Mode, selection: string) => void, private readonly resume: () => void) {
+  constructor(private readonly begin: (name: string, mode: Mode, selection: string) => void,
+    private readonly resume: () => void, private readonly audio: GameAudio) {
     try { this.storage = new RunStorage(window.localStorage); } catch { this.storage = new RunStorage(); }
     try {
       this.playerName = cleanNickname(window.localStorage.getItem(profileKey) ?? '');
@@ -48,6 +50,8 @@ export class RunInterface {
   }
 
   showStart() {
+    this.audio.setTrack('menu');
+    this.audio.setPaused(false);
     const panel = this.open('start', 'Hashoo Run');
     panel.prepend(this.image('logo', 'Hashoo Run', 'title-art'));
     panel.append(this.hero('menu-hero'));
@@ -112,6 +116,7 @@ export class RunInterface {
         return;
       }
       this.playerName = name;
+      this.audio.play('button');
       try { window.localStorage.setItem(profileKey, name); } catch { /* Session only. */ }
       this.modeOfRun = event.submitter === free ? 'free' : 'ranked';
       this.freeSelection = choose.value;
@@ -133,6 +138,7 @@ export class RunInterface {
 
   private showIntro(next: () => void) {
     this.mode = 'intro';
+    this.audio.setTrack('intro');
     this.screen.dataset.screen = 'intro';
     this.hud.hidden = this.touch.hidden = true;
     playIntro(this.screen, this.reducedMotion, () => {
@@ -175,6 +181,29 @@ export class RunInterface {
       try { window.localStorage.setItem(motionKey, toggle.checked ? '1' : '0'); } catch { /* Session only. */ }
     });
     panel.append(label);
+    if (this.audio.available) {
+      const mute = document.createElement('label');
+      mute.className = 'motion-pref';
+      const silence = document.createElement('input');
+      silence.type = 'checkbox';
+      silence.checked = this.audio.mix.muted;
+      silence.addEventListener('change', () => this.audio.configure({ muted: silence.checked }));
+      mute.append(silence, ' Tắt âm thanh');
+      panel.append(mute);
+      for (const [channel, title] of [['music', 'Nhạc nền'], ['effects', 'Hiệu ứng']] as const) {
+        const volume = document.createElement('label');
+        volume.className = 'audio-volume';
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = '0';
+        slider.max = '100';
+        slider.value = String(Math.round(this.audio.mix[channel] * 100));
+        slider.addEventListener('input', () => this.audio.configure({ [channel]: slider.valueAsNumber / 100 }));
+        slider.addEventListener('change', () => { if (channel === 'effects') this.audio.play('button'); });
+        volume.append(title, slider);
+        panel.append(volume);
+      }
+    }
     this.button(panel, 'Quay lại', () => this.showStart(), true);
   }
 
@@ -215,6 +244,7 @@ export class RunInterface {
   }
 
   finish(record: RunRecord, cleared: boolean, mode: Mode) {
+    this.audio.setTrack('menu');
     const previous = rankRecords(this.rankedRecords()).find(old => nicknameKey(old.nickname) === nicknameKey(record.nickname));
     this.best = mode === 'ranked' && ((!previous && record.hskCollected > 0) || (!!previous && record.hskCollected > previous.hskCollected));
     this.latest = record;
@@ -324,15 +354,6 @@ export class RunInterface {
       health.max = boss.profile.hp;
       health.value = boss.hp;
       query('boss-name').textContent = boss.profile.name;
-      const windup = query<HTMLProgressElement>('boss-windup');
-      windup.hidden = boss.phase !== 'warning';
-      windup.max = boss.warningTime;
-      windup.value = Math.max(0, boss.remaining);
-      const text = boss.phase === 'warning' ? moveLabels[boss.move]
-        : boss.phase === 'exposed' ? 'Hở giáp · Phản công' : 'Giáp đang đóng';
-      const callout = query('boss-callout');
-      const label = text + ' · ' + boss.hp + '/' + boss.profile.hp + ' HP';
-      if (callout.textContent !== label) callout.textContent = label;
     }
   }
 
@@ -383,7 +404,10 @@ export class RunInterface {
     button.type = 'button';
     button.textContent = text;
     if (primary) button.className = 'primary';
-    button.addEventListener('click', activate);
+    button.addEventListener('click', () => {
+      this.audio.play('button');
+      activate();
+    });
     parent.append(button);
     if (primary) button.focus({ preventScroll: true });
     return button;

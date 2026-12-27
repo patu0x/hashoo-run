@@ -9,6 +9,8 @@ import type { Mode } from '../game/Campaign';
 import { bossProfiles } from '../game/Guardian';
 import { RunnerInput } from '../systems/RunnerInput';
 import { RunInterface } from '../ui/RunInterface';
+import { bindTouchViewport } from '../ui/TouchViewport';
+import { GameAudio } from '../systems/GameAudio';
 
 const loops = [
   'hashoo-idle', 'hashoo-run', 'mushroom-move', 'slime-move', 'void-eye-move', 'hsk-coin', 'crystal', 'heart', 'projectile', 'enemy-shot',
@@ -19,24 +21,39 @@ const actions = [
   'pickup-sparkle', 'cast-flash', 'dust', 'impact', 'ultimate-beam',
 ];
 const actorImage = { mushroom: 'mushroom-move', slime: 'slime-move', 'void-eye': 'void-eye-move', coin: 'hsk-coin', crystal: 'crystal', heart: 'heart', bolt: 'projectile', 'enemy-shot': 'enemy-shot', 'ground-wave': 'enemy-shot', 'rising-rock': 'guardian-rock' };
-const layers = [{ key: 'forest-far', speed: 0.15 }, { key: 'forest-middle', speed: 0.35 }, { key: 'forest-near', speed: 0.6 }];
+const layers = [
+  { key: 'forest-far', speed: 0.15, y: 0, height: tune.height },
+  { key: 'forest-middle', speed: 0.35, y: 0, height: tune.height },
+  { key: 'forest-floor-art', speed: 0.6, y: tune.groundY - tune.height, height: tune.height },
+  { key: 'forest-canopy-art', speed: 0.6, y: 0, height: 63 },
+];
 const animatedSeconds = { land: 0.18, hurt: 0.25, defeat: 0.64 };
+const swipeDuration = 170;
+const effectCleanupGrace = 80;
+const cueSounds: Partial<Record<Cue['kind'], Parameters<GameAudio['play']>[0]>> = {
+  jump: 'jump', cast: 'cast', melee: 'swing', hit: 'hit', damage: 'hit', pickup: 'pickup', charge: 'pickup', heal: 'pickup',
+  ultimate: 'ultimate', 'boss-warning': 'boss-warning', 'boss-punch': 'hit', 'boss-hit': 'hit', 'boss-death': 'ultimate',
+};
 const midline = tune.groundY - 58;
 const bridgeTopPadding = 7;
 
 export class RunnerScene extends Phaser.Scene {
   private run!: Runner;
   private ui!: RunInterface;
+  private audio!: GameAudio;
   private controls!: RunnerInput;
   private hero!: Phaser.GameObjects.Sprite;
   private forest: Phaser.GameObjects.TileSprite[] = [];
   private terrain!: Phaser.GameObjects.Container;
+  private tutorialHints: Phaser.GameObjects.Text[] = [];
   private worldEffects!: Phaser.GameObjects.Container;
   private gate!: Phaser.GameObjects.Image;
   private guardian?: Phaser.GameObjects.Sprite;
   private warning!: Phaser.GameObjects.Graphics;
   private sprites = new Map<string, Phaser.GameObjects.Sprite>();
   private particles = new Set<Phaser.GameObjects.GameObject>();
+  private pickupLabel?: Phaser.GameObjects.Text;
+  private pickupCount = 0;
   private accumulator = 0;
   private landUntil = 0;
   private hurtUntil = 0;
@@ -56,8 +73,8 @@ export class RunnerScene extends Phaser.Scene {
     this.load.on(Phaser.Loader.Events.PROGRESS, (progress: number) => {
       overlay.textContent = 'Đang tải rừng cổ… ' + Math.round(progress * 100) + '%';
     });
-    const art = new Set(['forest-gate', ...Object.values(bossProfiles).map(profile => profile.texture),
-      ...layers.map(layer => layer.key), ...chapters.flatMap(stage => [stage.ground, stage.background])]);
+    const art = new Set(['forest-gate', 'forest-middle', 'forest-near', ...Object.values(bossProfiles).map(profile => profile.texture),
+      ...chapters.flatMap(stage => [stage.ground, stage.background])]);
     for (const id of [...loops, ...actions, ...art]) loadAsset(this, id);
   }
 
@@ -69,8 +86,8 @@ export class RunnerScene extends Phaser.Scene {
     }
     for (const id of loops) registerAnimation(this, id, true);
     for (const id of actions) registerAnimation(this, id);
-    this.forest = layers.map(layer => this.add.tileSprite(0, 0, tune.width, tune.height, layer.key).setOrigin(0));
-    this.forest[2].tilePositionY = tune.height - tune.groundY - 3;
+    this.prepareForestLayers();
+    this.forest = layers.map(layer => this.add.tileSprite(0, layer.y, tune.width, layer.height, layer.key).setOrigin(0));
     this.createTerrain(createChapter(RANKED_SEED, 0));
     this.createSwipeTexture();
     this.createRockTexture();
@@ -80,19 +97,54 @@ export class RunnerScene extends Phaser.Scene {
     this.hero.play('hashoo-idle');
     const listeners = new AbortController();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => listeners.abort());
-    this.ui = new RunInterface((name, mode, selection) => this.startRun(name, mode, selection), () => this.resume());
+    this.audio = new GameAudio(listeners.signal);
+    this.ui = new RunInterface((name, mode, selection) => this.startRun(name, mode, selection), () => this.resume(), this.audio);
     this.controls = new RunnerInput(document.getElementById('runner')!, listeners.signal, () => this.playing(), () => this.togglePause());
     document.getElementById('pause')!.addEventListener('click', () => this.togglePause(), { signal: listeners.signal });
+    const stage = document.getElementById('stage')!;
+    bindTouchViewport(stage, listeners.signal, () => this.resizeWorld(stage), blocked => {
+      this.audio.setObscured(blocked);
+      if (blocked && this.playing()) this.togglePause();
+    });
     this.ui.showStart();
     document.body.dataset.ready = 'true';
   }
 
   private playing() { return this.ui.mode === 'playing' && !this.finishing; }
 
+  private resizeWorld(stage: HTMLElement) {
+    if (!stage.clientHeight) return;
+    const width = Math.max(tune.width, Math.round(tune.height * stage.clientWidth / stage.clientHeight));
+    if (width === this.scale.gameSize.width) return;
+    this.scale.setGameSize(width, tune.height);
+    for (const layer of this.forest) layer.setSize(width, layer.height);
+    if (this.run) {
+      this.run.viewWidth = width;
+      this.drawRun();
+    }
+  }
+
+  private prepareForestLayers() {
+    if (this.textures.exists('forest-floor-art')) return;
+    const source = this.textures.get('forest-near').getSourceImage() as HTMLImageElement;
+    const ground = this.textures.createCanvas('forest-floor-art', tune.width, tune.height)!;
+    const canopy = this.textures.createCanvas('forest-canopy-art', tune.width, layers[3].height)!;
+    ground.context.drawImage(source, 0, 0);
+    // The near-layer sheet stores two branches along its sides on rows 104–166.
+    // Move them to the top edge of the frame and keep the ruins rooted at ground level.
+    for (const x of [0, 360]) {
+      canopy.context.drawImage(source, x, 104, 120, canopy.height, x, 0, 120, canopy.height);
+      ground.context.clearRect(x, 104, 120, canopy.height);
+    }
+    ground.refresh();
+    canopy.refresh();
+  }
+
   private createTerrain(layout: ForestLayout) {
     const chapter = chapters[this.chapterIndex];
     this.terrain?.destroy();
     this.terrain = this.add.container(0, 0);
+    this.tutorialHints = [];
     const pit = this.add.graphics().fillStyle(0x171126);
     for (const gap of layout.gaps) pit.fillRect(gap.x, tune.groundY, gap.end - gap.x, tune.height - tune.groundY);
     this.terrain.add(pit);
@@ -116,6 +168,7 @@ export class RunnerScene extends Phaser.Scene {
         fontFamily: 'Tahoma, sans-serif', fontSize: '11px', color: '#fff1b3', stroke: '#241a3e', strokeThickness: 3,
       }).setOrigin(0.5);
       this.terrain.add(label);
+      this.tutorialHints.push(label);
     }
   }
 
@@ -185,14 +238,14 @@ export class RunnerScene extends Phaser.Scene {
   private startChapter(previous?: Runner) {
     for (const sprite of this.sprites.values()) sprite.destroy();
     this.sprites.clear();
-    for (const effect of this.particles) effect.destroy();
-    this.particles.clear();
+    this.clearEffects();
     this.tweens.killAll();
     this.time.removeAllEvents();
     this.controls.clear();
     const chapter = chapters[this.chapterIndex];
     const layout = createChapter(this.campaignSeed, this.chapterIndex);
     this.run = new Runner(previous?.collector ?? crypto.randomUUID(), layout, chapter.id);
+    this.run.viewWidth = this.scale.gameSize.width;
     if (this.scope === 'boss') this.run.startAtArena();
     if (previous) {
       this.run.health = previous.health;
@@ -204,28 +257,32 @@ export class RunnerScene extends Phaser.Scene {
     this.guardian = boss ? this.add.sprite(boss.arena.bossX, tune.groundY, boss.profile.texture, 0).setOrigin(0.5, 120 / 128).setDepth(2) : undefined;
     this.warning.clear();
     this.forest[0].setTexture(chapter.background).clearTint();
-    this.forest[1].setVisible(this.chapterIndex === 0);
-    this.forest[2].setVisible(this.chapterIndex === 0);
+    for (const layer of this.forest.slice(1)) layer.setVisible(this.chapterIndex === 0);
     this.cameras.main.setBackgroundColor(chapter.sky);
     document.getElementById('stage')!.dataset.chapter = chapter.id;
     this.accumulator = this.hurtUntil = this.landUntil = 0;
     this.finishing = false;
+    this.audio.setTrack('run');
+    this.audio.setPaused(false);
     this.anims.resumeAll();
     this.hero.clearTint().setAlpha(1);
     this.gate.clearTint();
     this.ui.showPlay(this.run);
     this.ui.showChapter(chapter.title, this.chapterIndex + 1, chapters.length);
     this.drawRun();
+    if (document.getElementById('stage')!.inert) this.togglePause();
   }
 
   private togglePause() {
     if (this.playing()) {
       this.controls.clear();
       this.accumulator = 0;
+      this.clearEffects();
       this.anims.pauseAll();
       this.tweens.pauseAll();
+      this.audio.setPaused(true);
       this.ui.showPause();
-    } else if (this.ui.mode === 'pause') {
+    } else if (this.ui.mode === 'pause' && !document.getElementById('stage')!.inert) {
       this.resume();
     }
   }
@@ -234,6 +291,7 @@ export class RunnerScene extends Phaser.Scene {
     this.controls.clear();
     this.anims.resumeAll();
     this.tweens.resumeAll();
+    this.audio.setPaused(false);
     this.ui.showPlay(this.run);
   }
 
@@ -248,12 +306,15 @@ export class RunnerScene extends Phaser.Scene {
       this.run.step(tune.fixedStep, held, this.controls.take('ultimate'));
       this.accumulator -= tune.fixedStep;
     }
+    this.audio.setTrack(this.run.boss?.active ? 'boss' : 'run');
     for (const cue of this.run.cues.splice(0)) this.feedback(cue);
     this.drawRun();
     this.ui.update(this.run);
     if (this.run.over) {
       this.finishing = true;
       this.controls.clear();
+      this.clearEffects();
+      if (!this.run.won) this.audio.play('game-over');
       this.hero.setAlpha(1).clearTint().play(this.run.won ? 'hashoo-idle' : 'hashoo-defeat');
       if (this.run.won) {
         this.gate.setTint(0xbbffff);
@@ -283,6 +344,11 @@ export class RunnerScene extends Phaser.Scene {
     this.gate.setAlpha(0.96 + Math.sin(run.time * 3) * 0.04);
     this.drawGuardian();
     this.terrain.x = -Math.round(run.scroll);
+    for (const hint of this.tutorialHints) {
+      const x = hint.x + this.terrain.x;
+      const margin = hint.width / 2 + 4;
+      hint.setVisible(x >= margin && x <= run.viewWidth - margin);
+    }
     this.worldEffects.x = this.terrain.x;
     this.hero.x = Math.round(run.x - run.scroll);
     this.hero.y = Math.round(run.feet - 58);
@@ -351,27 +417,23 @@ export class RunnerScene extends Phaser.Scene {
       : boss.defeated ? 5 : 0;
     sprite.setFrame(frame);
     this.gate.setTint(boss.defeated ? 0xffffff : 0x637086);
+    sprite.clearTint();
     if (boss.phase !== 'warning') return;
+    const ranged = boss.move === 'crystal' || boss.move === 'astral-lanes';
+    const color = ranged ? 0xdbabff : boss.move === 'punch' ? 0xffa57a : 0xffdfa9;
+    sprite.setTint(color);
     if (boss.move === 'eruption' || boss.move === 'forge-burst') {
       for (const mark of boss.rockMarks) {
-        const radius = tune.guardian.rockRadius + tune.hitbox.halfWidth;
-        const left = Math.round(mark - this.run.scroll) - radius;
-        this.warning.fillStyle(0xffa656, 0.75).fillRect(left, tune.groundY - 4, radius * 2, 4);
-        this.warning.fillStyle(0xf9bb6c, 0.26).fillRect(left, tune.groundY - 47, radius * 2, 43);
+        const x = Math.round(mark - this.run.scroll);
+        this.warning.fillStyle(0xffa656, 0.85).fillRect(x - 7, tune.groundY - 2, 14, 2);
+        this.warning.fillStyle(0xffdfa9, 0.9).fillRect(x - 2, tune.groundY - 6, 3, 3);
       }
-      return;
     }
-    if (boss.move === 'punch') {
-      this.warning.fillStyle(0xf66988, 0.52).fillRect(sprite.x - boss.profile.punchReach, tune.groundY - 5, boss.profile.punchReach - 27, 5);
-      return;
-    }
-    const x = Math.round(boss.arena.start - 25 - this.run.scroll);
-    const width = Math.round(sprite.x - x - 23);
-    const wave = boss.move === 'slam';
-    this.warning.fillStyle(wave ? 0xffac69 : 0xeab1ff, 0.38).fillRect(x, tune.groundY - (wave ? 4 : 30), width, 3);
   }
 
   private feedback(cue: Cue) {
+    const sound = cueSounds[cue.kind];
+    if (sound) this.audio.play(sound);
     switch (cue.kind) {
       case 'land':
         this.landUntil = this.run.time + animatedSeconds.land;
@@ -382,9 +444,8 @@ export class RunnerScene extends Phaser.Scene {
         const direction = cue.direction ?? 1;
         const swipe = this.add.image(cue.x + direction * (tune.meleeReach - 23), cue.y, 'melee-swipe')
           .setScale(1.38, 1.1).setFlipX(direction < 0).setDepth(5);
-        this.worldEffects.add(swipe);
-        this.particles.add(swipe);
-        this.tweens.add({ targets: swipe, x: swipe.x + direction * 10, alpha: 0, duration: 170, onComplete: () => this.removeEffect(swipe) });
+        this.trackEffect(swipe, swipeDuration);
+        this.tweens.add({ targets: swipe, x: swipe.x + direction * 10, alpha: 0, duration: swipeDuration, onComplete: () => this.removeEffect(swipe) });
         break;
       }
       case 'enemy-strike': this.effect('cast-flash', cue.x, cue.y, 0.75, cue.direction === -1).setTint(0xffa777); break;
@@ -408,13 +469,23 @@ export class RunnerScene extends Phaser.Scene {
         this.floatText(cue.x, cue.y - 12, '−' + cue.amount + ' HP', '#ff9aa7');
         break;
       case 'charge':
-      case 'heal':
-      case 'pickup': {
+      case 'heal': {
         this.effect('pickup-sparkle', cue.x, cue.y);
         const charge = cue.kind === 'charge';
-        const heal = cue.kind === 'heal';
-        this.floatText(cue.x, cue.y - (cue.kind === 'pickup' ? 8 : 24), charge ? '+ Năng lượng' : heal ? '+ HP' : '+1 HSK',
-          charge ? '#f0b9ff' : heal ? '#ffaccb' : '#ffffff');
+        this.floatText(cue.x, cue.y - 24, charge ? '+ Năng lượng' : '+ HP', charge ? '#f0b9ff' : '#ffaccb');
+        break;
+      }
+      case 'pickup': {
+        this.effect('pickup-sparkle', cue.x, cue.y);
+        if (!this.pickupLabel) {
+          this.pickupCount = 1;
+          this.pickupLabel = this.floatText(cue.x, cue.y - 8, '+1 HSK', '#ffffff');
+          break;
+        }
+        const label = this.pickupLabel;
+        this.tweens.killTweensOf(label);
+        label.setText(`+${++this.pickupCount} HSK`).setPosition(cue.x, cue.y - 8).setAlpha(1);
+        this.fadeText(label);
         break;
       }
     }
@@ -424,22 +495,40 @@ export class RunnerScene extends Phaser.Scene {
     const label = this.add.text(x, y, text, {
       fontFamily: 'Tahoma, sans-serif', fontSize: '10px', color, stroke: '#241a3e', strokeThickness: 3,
     }).setOrigin(0.5, 1);
-    this.worldEffects.add(label);
-    this.particles.add(label);
-    this.tweens.add({ targets: label, y: y - 19, alpha: 0, duration: 600, onComplete: () => this.removeEffect(label) });
+    this.trackEffect(label);
+    this.fadeText(label);
+    return label;
+  }
+
+  private fadeText(label: Phaser.GameObjects.Text) {
+    this.tweens.add({ targets: label, y: label.y - 19, alpha: 0, duration: 600, onComplete: () => this.removeEffect(label) });
   }
 
   private effect(key: string, x: number, y: number, scaleX = 1, flip = false) {
     const sprite = this.add.sprite(x, y, key, 0).setDepth(4).setScale(scaleX, 1).setFlipX(flip);
-    this.worldEffects.add(sprite);
-    this.particles.add(sprite);
+    this.trackEffect(sprite, this.anims.get(key)?.duration ?? 400);
     sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => this.removeEffect(sprite));
     sprite.play(key);
     return sprite;
   }
 
+  private trackEffect(effect: Phaser.GameObjects.GameObject, duration?: number) {
+    this.worldEffects.add(effect);
+    this.particles.add(effect);
+    if (duration === undefined) return;
+    // Animation completion can be interrupted. The scene clock bounds the lifetime too.
+    const timeout = this.time.delayedCall(duration + effectCleanupGrace, () => this.removeEffect(effect));
+    effect.once(Phaser.GameObjects.Events.DESTROY, () => timeout.remove());
+  }
+
+  private clearEffects() {
+    for (const effect of this.particles) this.removeEffect(effect);
+  }
+
   private removeEffect(effect: Phaser.GameObjects.GameObject) {
-    this.particles.delete(effect);
+    if (!this.particles.delete(effect)) return;
+    if (effect === this.pickupLabel) this.pickupLabel = undefined;
+    this.tweens.killTweensOf(effect);
     effect.destroy();
   }
 }

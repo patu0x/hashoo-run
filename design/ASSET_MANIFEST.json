@@ -1340,8 +1340,24 @@
       "notes": "Pixel keycap blank. Live letter above it."
     },
     {
+      "id": "sfx-swing",
+      "path": "assets/audio/sfx-swing.wav",
+      "type": "audio",
+      "stage": "polish",
+      "status": "missing",
+      "notes": "Original audio. See assets/audio/README.md."
+    },
+    {
+      "id": "music-intro",
+      "path": "assets/audio/music-intro.wav",
+      "type": "audio",
+      "stage": "polish",
+      "status": "missing",
+      "notes": "Original audio. See assets/audio/README.md."
+    },
+    {
       "id": "sfx-jump",
-      "path": "assets/audio/sfx-jump.ogg",
+      "path": "assets/audio/sfx-jump.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1349,7 +1365,7 @@
     },
     {
       "id": "sfx-cast",
-      "path": "assets/audio/sfx-cast.ogg",
+      "path": "assets/audio/sfx-cast.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1357,7 +1373,7 @@
     },
     {
       "id": "sfx-hit",
-      "path": "assets/audio/sfx-hit.ogg",
+      "path": "assets/audio/sfx-hit.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1365,7 +1381,7 @@
     },
     {
       "id": "sfx-pickup",
-      "path": "assets/audio/sfx-pickup.ogg",
+      "path": "assets/audio/sfx-pickup.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1373,7 +1389,7 @@
     },
     {
       "id": "sfx-game-over",
-      "path": "assets/audio/sfx-game-over.ogg",
+      "path": "assets/audio/sfx-game-over.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1381,7 +1397,7 @@
     },
     {
       "id": "sfx-ultimate",
-      "path": "assets/audio/sfx-ultimate.ogg",
+      "path": "assets/audio/sfx-ultimate.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1389,7 +1405,7 @@
     },
     {
       "id": "sfx-boss-warning",
-      "path": "assets/audio/sfx-boss-warning.ogg",
+      "path": "assets/audio/sfx-boss-warning.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1397,7 +1413,7 @@
     },
     {
       "id": "sfx-button",
-      "path": "assets/audio/sfx-button.ogg",
+      "path": "assets/audio/sfx-button.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1405,7 +1421,7 @@
     },
     {
       "id": "music-menu",
-      "path": "assets/audio/music-menu.ogg",
+      "path": "assets/audio/music-menu.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1413,7 +1429,7 @@
     },
     {
       "id": "music-run",
-      "path": "assets/audio/music-run.ogg",
+      "path": "assets/audio/music-run.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",
@@ -1421,7 +1437,7 @@
     },
     {
       "id": "music-boss",
-      "path": "assets/audio/music-boss.ogg",
+      "path": "assets/audio/music-boss.wav",
       "type": "audio",
       "stage": "polish",
       "status": "missing",

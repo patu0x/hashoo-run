@@ -31,7 +31,7 @@ export interface Actor {
 }
 
 export interface Cue {
-  kind: 'land' | 'cast' | 'melee' | 'hit' | 'damage' | 'pickup' | 'charge' | 'heal' | 'ultimate' | 'death' | 'enemy-strike' | 'boss-punch' | 'boss-hit' | 'boss-death';
+  kind: 'jump' | 'land' | 'cast' | 'melee' | 'hit' | 'damage' | 'pickup' | 'charge' | 'heal' | 'ultimate' | 'death' | 'enemy-strike' | 'boss-warning' | 'boss-punch' | 'boss-hit' | 'boss-death';
   x: number;
   y: number;
   enemy?: EnemyKind;
@@ -73,6 +73,7 @@ export class Runner {
   private killsSinceCrystal = 0;
   private readonly stagePrefix: string;
   readonly layout: ForestLayout;
+  viewWidth: number = tune.width;
   readonly boss?: Guardian;
   private readonly healingRoll: () => number;
 
@@ -96,7 +97,10 @@ export class Runner {
 
   get over() { return this.health === 0 || this.won; }
   get airborne() { return !this.grounded; }
-  get scroll() { return Math.max(0, Math.min(this.layout.end - tune.width, this.x - 173)); }
+  get scroll() {
+    const followX = Math.round(173 * this.viewWidth / tune.width);
+    return Math.max(0, Math.min(this.layout.end - this.viewWidth, this.x - followX));
+  }
   get shotY() { return this.feet - (this.crouched ? 12 : 20); }
   queueJump() { this.jumpBuffer = tune.jumpBufferMs / 1000; }
   startAtArena() {
@@ -154,7 +158,11 @@ export class Runner {
   private updateBoss(dt: number) {
     const boss = this.boss;
     if (!boss) return;
+    const previousPhase = boss.phase;
     const move = boss.step(this.x, dt);
+    if (boss.phase === 'warning' && previousPhase !== 'warning') {
+      this.cues.push({ kind: 'boss-warning', x: boss.arena.bossX, y: tune.groundY });
+    }
     if (!move) return;
     const bonus = boss.profile.bonus;
     if (move === 'punch') {
@@ -195,6 +203,7 @@ export class Runner {
       this.crouched = false;
       this.lastGround = -Infinity;
       this.jumpBuffer = 0;
+      this.cues.push({ kind: 'jump', x: this.x, y: this.feet });
     }
     this.jumpBuffer -= dt;
     const direction = Number(held.has('right')) - Number(held.has('left'));

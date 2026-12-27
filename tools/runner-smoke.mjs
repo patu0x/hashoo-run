@@ -1,6 +1,6 @@
 ﻿import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { playBoss } from './play-boss.mjs';
+import { observeBoss, playBoss } from './play-boss.mjs';
 import { bossProfiles } from '../src/game/Guardian.ts';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chapters, createChapter, RANKED_SEED, RANKED_VERSION } from '../src/game/Campaign.ts';
@@ -20,6 +20,7 @@ async function open(width, height, mobile = false) {
   const context = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
   const page = await context.newPage();
   activePage = page;
+  await observeBoss(page);
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') report.errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400) report.errors.push('HTTP ' + response.status() + ' ' + response.url()); });
@@ -47,49 +48,6 @@ const distance = async page => number(await read(page, 'distance'));
 const energy = page => page.locator('#energy').evaluate(element => element.value);
 const reach = (page, metres) => page.waitForFunction(value =>
   Number(document.querySelector('#distance').textContent.replace(/[^0-9]/g, '')) >= value, metres, { timeout: 18000 });
-
-async function beatGuardian(page) {
-  const hud = page.locator('#boss-hud');
-  await hud.waitFor();
-  await page.screenshot({ path: output + '/guardian.png' });
-  const seen = new Set();
-  for (let cycle = 0; cycle < 16 && await hud.isVisible(); cycle++) {
-    await page.waitForFunction(() => document.querySelector('#boss-hud').hidden || !document.querySelector('#boss-windup').hidden);
-    if (!await hud.isVisible()) break;
-    const warning = await read(page, 'boss-callout');
-    const slam = warning.includes('Sóng đất');
-    const crystal = warning.includes('Đạn cao');
-    const rocks = warning.includes('Đá trồi');
-    seen.add(warning.split(' · ')[0]);
-    if (rocks) await page.screenshot({ path: output + '/guardian-rock-warning.png' });
-    if (slam) {
-      await page.waitForFunction(() => document.querySelector('#boss-windup').value <= 0.21);
-      await page.keyboard.press('Space');
-    } else if (crystal) await page.keyboard.down('ArrowDown');
-    else {
-      await page.keyboard.down('ArrowLeft');
-      await page.waitForTimeout(rocks ? 680 : 565);
-      await page.keyboard.up('ArrowLeft');
-    }
-    await page.waitForFunction(() => document.querySelector('#boss-callout').textContent.includes('Hở giáp'));
-    if (crystal) {
-      await page.waitForTimeout(235);
-      await page.keyboard.up('ArrowDown');
-    } else if (!slam) {
-      if (rocks) await page.waitForTimeout(835);
-      await page.keyboard.down('ArrowRight');
-      await page.waitForTimeout(rocks ? 660 : 555);
-      await page.keyboard.up('ArrowRight');
-    }
-    if (await energy(page) >= 100) await page.keyboard.press('c');
-    await page.keyboard.down('z');
-    await page.waitForFunction(() => document.querySelector('#boss-hud').hidden || !document.querySelector('#boss-windup').hidden);
-    await page.keyboard.up('z');
-  }
-  assert.ok(!await hud.isVisible(), 'Guardian still active after sixteen counters');
-  report.checks.push({ name: 'Guardian attacks seen', attacks: [...seen] });
-  await page.screenshot({ path: output + '/guardian-defeat.png' });
-}
 
 async function crossChapter(page, index) {
   const chapter = chapters[index];
@@ -168,7 +126,7 @@ try {
     await page.keyboard.down('ArrowRight');
     await reach(page, 15);
     await page.keyboard.up('ArrowRight');
-    await beatGuardian(page);
+    report.checks.push(await playBoss(page, output, bossProfiles.guardian.name));
     await page.keyboard.down('ArrowRight');
     await page.getByRole('heading', { name: 'Hoàn thành hành trình' }).waitFor({ timeout: 12000 });
     await page.keyboard.up('ArrowRight');
