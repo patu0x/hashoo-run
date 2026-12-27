@@ -1,0 +1,41 @@
+{
+  "target": "http://127.0.0.1:5173/",
+  "browser": "159.0.4402.78",
+  "testedAt": "2026-12-27T02:49:30.629Z",
+  "checks": [
+    {
+      "name": "Idle stays at 0, walking into a gap costs hearts, progress saved once",
+      "record": {
+        "id": "39a279f3-44d3-495c-b5e4-023cbbf62f04",
+        "nickname": "Hashoo",
+        "hskCollected": 2,
+        "distance": 29,
+        "kills": 0,
+        "bossKills": 0,
+        "maxCombo": 0,
+        "completedAt": "2026-12-27T02:49:42.156Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Replay resets, chưởng spends charge, melee and duck, jump clears both gaps and reaches exit",
+      "record": {
+        "id": "489f7a76-6289-41d5-881f-60cd00878e18",
+        "nickname": "Hashoo",
+        "hskCollected": 19,
+        "distance": 148,
+        "kills": 3,
+        "bossKills": 0,
+        "maxCombo": 1,
+        "completedAt": "2026-12-27T02:49:56.660Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Landscape touch accepts movement and jump together"
+    }
+  ],
+  "errors": []
+}

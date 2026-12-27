@@ -1,0 +1,46 @@
+{
+  "target": "http://127.0.0.1:5173/",
+  "browser": "159.0.4402.78",
+  "testedAt": "2026-12-27T03:34:17.429Z",
+  "checks": [
+    {
+      "name": "Idle stays at 0, walking into a gap costs hearts, progress saved once",
+      "record": {
+        "id": "967d8158-0cd8-447b-87f9-425fe4bde833",
+        "nickname": "Minh",
+        "hskCollected": 2,
+        "distance": 29,
+        "kills": 0,
+        "bossKills": 0,
+        "maxCombo": 0,
+        "completedAt": "2026-12-27T03:34:28.944Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Different names persist, generated gaps crossed and gate completed",
+      "map": "80A462D1",
+      "record": {
+        "id": "0d7581cd-230b-4062-bbb3-0e72a2b276f9",
+        "nickname": "Linh",
+        "hskCollected": 34,
+        "distance": 290,
+        "kills": 5,
+        "bossKills": 0,
+        "maxCombo": 2,
+        "completedAt": "2026-12-27T03:34:58.420Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Mobile landscape touch and a new layout on retry",
+      "maps": [
+        "D5B6E3D9",
+        "71DAEDD4"
+      ]
+    }
+  ],
+  "errors": []
+}

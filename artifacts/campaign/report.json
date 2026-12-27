@@ -1,0 +1,26 @@
+{
+  "target": "http://127.0.0.1:5173/",
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "name": "Rừng cổ",
+      "spentEnergy": true,
+      "cumulativeMetres": 290,
+      "hsk": "0030"
+    }
+  ],
+  "errors": [
+    "TimeoutError: page.waitForFunction: Timeout 18000ms exceeded."
+  ],
+  "step": {
+    "chapter": "ruins",
+    "obstacle": "flyer",
+    "x": 2786
+  },
+  "failure": {
+    "health": "33 / 100 HP",
+    "distance": "580 m",
+    "energy": 32,
+    "screen": ""
+  }
+}

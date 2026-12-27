@@ -1,0 +1,2306 @@
+{
+  "scope": "MVP pixel data inspection; not runtime review",
+  "assets": [
+    {
+      "id": "hashoo-idle",
+      "path": "assets/characters/hashoo-idle.png",
+      "size": [
+        256,
+        64
+      ],
+      "opaque": 6535,
+      "transparent": 9849,
+      "semi": 0,
+      "bbox": [
+        8,
+        13,
+        246,
+        58
+      ],
+      "colors": 71,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          8,
+          13,
+          55,
+          58
+        ],
+        [
+          8,
+          13,
+          54,
+          58
+        ],
+        [
+          8,
+          13,
+          54,
+          58
+        ],
+        [
+          8,
+          14,
+          54,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-run",
+      "path": "assets/characters/hashoo-run.png",
+      "size": [
+        512,
+        64
+      ],
+      "opaque": 12110,
+      "transparent": 20658,
+      "semi": 0,
+      "bbox": [
+        9,
+        11,
+        501,
+        58
+      ],
+      "colors": 71,
+      "issues": [],
+      "frameCount": 8,
+      "distinctFrames": 8,
+      "frameBounds": [
+        [
+          9,
+          14,
+          54,
+          58
+        ],
+        [
+          9,
+          11,
+          54,
+          58
+        ],
+        [
+          9,
+          13,
+          54,
+          58
+        ],
+        [
+          10,
+          11,
+          53,
+          58
+        ],
+        [
+          10,
+          14,
+          53,
+          58
+        ],
+        [
+          9,
+          12,
+          53,
+          58
+        ],
+        [
+          9,
+          15,
+          53,
+          58
+        ],
+        [
+          10,
+          13,
+          53,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-jump",
+      "path": "assets/characters/hashoo-jump.png",
+      "size": [
+        384,
+        64
+      ],
+      "opaque": 9619,
+      "transparent": 14957,
+      "semi": 0,
+      "bbox": [
+        7,
+        12,
+        375,
+        58
+      ],
+      "colors": 62,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          7,
+          16,
+          55,
+          58
+        ],
+        [
+          8,
+          13,
+          55,
+          58
+        ],
+        [
+          8,
+          13,
+          54,
+          58
+        ],
+        [
+          7,
+          14,
+          55,
+          58
+        ],
+        [
+          8,
+          12,
+          55,
+          58
+        ],
+        [
+          8,
+          15,
+          55,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-land",
+      "path": "assets/characters/hashoo-land.png",
+      "size": [
+        256,
+        64
+      ],
+      "opaque": 6024,
+      "transparent": 10360,
+      "semi": 0,
+      "bbox": [
+        7,
+        13,
+        247,
+        58
+      ],
+      "colors": 62,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          7,
+          29,
+          56,
+          58
+        ],
+        [
+          8,
+          22,
+          54,
+          58
+        ],
+        [
+          7,
+          14,
+          55,
+          58
+        ],
+        [
+          8,
+          13,
+          55,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-duck",
+      "path": "assets/characters/hashoo-duck.png",
+      "size": [
+        256,
+        64
+      ],
+      "opaque": 5466,
+      "transparent": 10918,
+      "semi": 0,
+      "bbox": [
+        8,
+        19,
+        246,
+        58
+      ],
+      "colors": 63,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          8,
+          19,
+          54,
+          58
+        ],
+        [
+          8,
+          24,
+          55,
+          58
+        ],
+        [
+          7,
+          29,
+          56,
+          58
+        ],
+        [
+          8,
+          22,
+          54,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-cast-run",
+      "path": "assets/characters/hashoo-cast-run.png",
+      "size": [
+        384,
+        64
+      ],
+      "opaque": 9176,
+      "transparent": 15400,
+      "semi": 0,
+      "bbox": [
+        8,
+        17,
+        374,
+        58
+      ],
+      "colors": 63,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          8,
+          18,
+          55,
+          58
+        ],
+        [
+          7,
+          17,
+          56,
+          58
+        ],
+        [
+          5,
+          17,
+          58,
+          58
+        ],
+        [
+          5,
+          17,
+          58,
+          58
+        ],
+        [
+          8,
+          18,
+          55,
+          58
+        ],
+        [
+          8,
+          18,
+          54,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-cast-air",
+      "path": "assets/characters/hashoo-cast-air.png",
+      "size": [
+        384,
+        64
+      ],
+      "opaque": 9125,
+      "transparent": 15451,
+      "semi": 0,
+      "bbox": [
+        9,
+        11,
+        374,
+        58
+      ],
+      "colors": 63,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          9,
+          13,
+          54,
+          58
+        ],
+        [
+          9,
+          13,
+          54,
+          58
+        ],
+        [
+          8,
+          11,
+          55,
+          58
+        ],
+        [
+          5,
+          11,
+          57,
+          58
+        ],
+        [
+          9,
+          11,
+          53,
+          58
+        ],
+        [
+          9,
+          13,
+          54,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-ultimate",
+      "path": "assets/characters/hashoo-ultimate.png",
+      "size": [
+        512,
+        64
+      ],
+      "opaque": 13209,
+      "transparent": 19559,
+      "semi": 0,
+      "bbox": [
+        8,
+        13,
+        504,
+        58
+      ],
+      "colors": 63,
+      "issues": [],
+      "frameCount": 8,
+      "distinctFrames": 8,
+      "frameBounds": [
+        [
+          8,
+          13,
+          55,
+          58
+        ],
+        [
+          6,
+          14,
+          56,
+          58
+        ],
+        [
+          8,
+          15,
+          54,
+          58
+        ],
+        [
+          4,
+          16,
+          58,
+          58
+        ],
+        [
+          5,
+          17,
+          58,
+          58
+        ],
+        [
+          6,
+          15,
+          56,
+          58
+        ],
+        [
+          8,
+          18,
+          55,
+          58
+        ],
+        [
+          7,
+          13,
+          56,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-hit",
+      "path": "assets/characters/hashoo-hit.png",
+      "size": [
+        256,
+        64
+      ],
+      "opaque": 6601,
+      "transparent": 9783,
+      "semi": 0,
+      "bbox": [
+        7,
+        11,
+        248,
+        58
+      ],
+      "colors": 71,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          7,
+          11,
+          56,
+          58
+        ],
+        [
+          6,
+          13,
+          56,
+          58
+        ],
+        [
+          6,
+          14,
+          56,
+          58
+        ],
+        [
+          6,
+          14,
+          56,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hashoo-defeat",
+      "path": "assets/characters/hashoo-defeat.png",
+      "size": [
+        384,
+        64
+      ],
+      "opaque": 8433,
+      "transparent": 16143,
+      "semi": 0,
+      "bbox": [
+        8,
+        11,
+        377,
+        58
+      ],
+      "colors": 63,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          8,
+          11,
+          55,
+          58
+        ],
+        [
+          8,
+          12,
+          54,
+          58
+        ],
+        [
+          8,
+          18,
+          54,
+          58
+        ],
+        [
+          7,
+          22,
+          55,
+          58
+        ],
+        [
+          5,
+          26,
+          57,
+          58
+        ],
+        [
+          5,
+          27,
+          57,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "hero-idle",
+      "path": "assets/characters/hashoo-menu-idle.png",
+      "size": [
+        768,
+        192
+      ],
+      "opaque": 77062,
+      "transparent": 70394,
+      "semi": 0,
+      "bbox": [
+        14,
+        21,
+        752,
+        178
+      ],
+      "colors": 111,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          14,
+          23,
+          176,
+          178
+        ],
+        [
+          15,
+          22,
+          176,
+          178
+        ],
+        [
+          15,
+          21,
+          176,
+          178
+        ],
+        [
+          15,
+          25,
+          176,
+          178
+        ]
+      ]
+    },
+    {
+      "id": "mushroom-move",
+      "path": "assets/enemies/mushroom-move.png",
+      "size": [
+        288,
+        48
+      ],
+      "opaque": 5424,
+      "transparent": 8400,
+      "semi": 0,
+      "bbox": [
+        4,
+        8,
+        282,
+        42
+      ],
+      "colors": 46,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          4,
+          8,
+          42,
+          42
+        ],
+        [
+          5,
+          8,
+          42,
+          42
+        ],
+        [
+          5,
+          9,
+          41,
+          42
+        ],
+        [
+          5,
+          9,
+          42,
+          42
+        ],
+        [
+          5,
+          9,
+          41,
+          42
+        ],
+        [
+          4,
+          9,
+          42,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "mushroom-hit",
+      "path": "assets/enemies/mushroom-hit.png",
+      "size": [
+        144,
+        48
+      ],
+      "opaque": 2682,
+      "transparent": 4230,
+      "semi": 0,
+      "bbox": [
+        4,
+        10,
+        140,
+        42
+      ],
+      "colors": 46,
+      "issues": [],
+      "frameCount": 3,
+      "distinctFrames": 3,
+      "frameBounds": [
+        [
+          4,
+          10,
+          42,
+          42
+        ],
+        [
+          5,
+          10,
+          41,
+          42
+        ],
+        [
+          3,
+          11,
+          44,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "mushroom-death",
+      "path": "assets/enemies/mushroom-death.png",
+      "size": [
+        240,
+        48
+      ],
+      "opaque": 3828,
+      "transparent": 7692,
+      "semi": 0,
+      "bbox": [
+        5,
+        10,
+        235,
+        42
+      ],
+      "colors": 45,
+      "issues": [],
+      "frameCount": 5,
+      "distinctFrames": 5,
+      "frameBounds": [
+        [
+          5,
+          10,
+          41,
+          42
+        ],
+        [
+          3,
+          11,
+          44,
+          42
+        ],
+        [
+          4,
+          17,
+          43,
+          42
+        ],
+        [
+          3,
+          22,
+          44,
+          42
+        ],
+        [
+          4,
+          24,
+          43,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "slime-move",
+      "path": "assets/enemies/slime-move.png",
+      "size": [
+        288,
+        48
+      ],
+      "opaque": 4122,
+      "transparent": 9702,
+      "semi": 0,
+      "bbox": [
+        5,
+        16,
+        281,
+        42
+      ],
+      "colors": 46,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          5,
+          18,
+          42,
+          42
+        ],
+        [
+          7,
+          16,
+          40,
+          42
+        ],
+        [
+          6,
+          16,
+          41,
+          42
+        ],
+        [
+          5,
+          18,
+          42,
+          42
+        ],
+        [
+          3,
+          22,
+          43,
+          42
+        ],
+        [
+          5,
+          21,
+          41,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "slime-hit",
+      "path": "assets/enemies/slime-hit.png",
+      "size": [
+        144,
+        48
+      ],
+      "opaque": 1970,
+      "transparent": 4942,
+      "semi": 0,
+      "bbox": [
+        5,
+        16,
+        138,
+        42
+      ],
+      "colors": 45,
+      "issues": [],
+      "frameCount": 3,
+      "distinctFrames": 3,
+      "frameBounds": [
+        [
+          5,
+          20,
+          42,
+          42
+        ],
+        [
+          6,
+          19,
+          41,
+          42
+        ],
+        [
+          5,
+          16,
+          42,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "slime-death",
+      "path": "assets/enemies/slime-death.png",
+      "size": [
+        240,
+        48
+      ],
+      "opaque": 2539,
+      "transparent": 8981,
+      "semi": 0,
+      "bbox": [
+        6,
+        16,
+        235,
+        42
+      ],
+      "colors": 45,
+      "issues": [],
+      "frameCount": 5,
+      "distinctFrames": 5,
+      "frameBounds": [
+        [
+          6,
+          19,
+          41,
+          42
+        ],
+        [
+          5,
+          16,
+          42,
+          42
+        ],
+        [
+          4,
+          27,
+          42,
+          42
+        ],
+        [
+          3,
+          31,
+          44,
+          42
+        ],
+        [
+          4,
+          31,
+          43,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "void-eye-move",
+      "path": "assets/enemies/void-eye-move.png",
+      "size": [
+        384,
+        64
+      ],
+      "opaque": 5592,
+      "transparent": 18984,
+      "semi": 0,
+      "bbox": [
+        6,
+        26,
+        376,
+        57
+      ],
+      "colors": 62,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          6,
+          26,
+          57,
+          57
+        ],
+        [
+          5,
+          26,
+          58,
+          57
+        ],
+        [
+          4,
+          26,
+          58,
+          57
+        ],
+        [
+          5,
+          26,
+          58,
+          57
+        ],
+        [
+          5,
+          26,
+          57,
+          57
+        ],
+        [
+          6,
+          26,
+          56,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "void-eye-attack",
+      "path": "assets/enemies/void-eye-attack.png",
+      "size": [
+        384,
+        64
+      ],
+      "opaque": 6623,
+      "transparent": 17953,
+      "semi": 0,
+      "bbox": [
+        6,
+        21,
+        377,
+        57
+      ],
+      "colors": 63,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          6,
+          21,
+          57,
+          57
+        ],
+        [
+          7,
+          21,
+          56,
+          57
+        ],
+        [
+          12,
+          21,
+          51,
+          57
+        ],
+        [
+          5,
+          23,
+          58,
+          57
+        ],
+        [
+          6,
+          21,
+          57,
+          57
+        ],
+        [
+          5,
+          21,
+          57,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "void-eye-hit",
+      "path": "assets/enemies/void-eye-hit.png",
+      "size": [
+        192,
+        64
+      ],
+      "opaque": 3201,
+      "transparent": 9087,
+      "semi": 0,
+      "bbox": [
+        5,
+        18,
+        178,
+        57
+      ],
+      "colors": 62,
+      "issues": [],
+      "frameCount": 3,
+      "distinctFrames": 3,
+      "frameBounds": [
+        [
+          5,
+          21,
+          58,
+          57
+        ],
+        [
+          8,
+          19,
+          55,
+          57
+        ],
+        [
+          12,
+          18,
+          50,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "void-eye-death",
+      "path": "assets/enemies/void-eye-death.png",
+      "size": [
+        320,
+        64
+      ],
+      "opaque": 4524,
+      "transparent": 15956,
+      "semi": 0,
+      "bbox": [
+        8,
+        18,
+        314,
+        57
+      ],
+      "colors": 60,
+      "issues": [],
+      "frameCount": 5,
+      "distinctFrames": 5,
+      "frameBounds": [
+        [
+          8,
+          19,
+          55,
+          57
+        ],
+        [
+          12,
+          18,
+          50,
+          57
+        ],
+        [
+          6,
+          27,
+          57,
+          57
+        ],
+        [
+          5,
+          34,
+          58,
+          57
+        ],
+        [
+          4,
+          37,
+          58,
+          57
+        ]
+      ]
+    },
+    {
+      "id": "menu-world",
+      "path": "assets/backgrounds/menu-world.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 296309,
+      "issues": []
+    },
+    {
+      "id": "forest-far",
+      "path": "assets/backgrounds/forest-far.png",
+      "size": [
+        480,
+        270
+      ],
+      "opaque": 129600,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        479,
+        269
+      ],
+      "colors": 26457,
+      "issues": [],
+      "seamMismatchRows": 0
+    },
+    {
+      "id": "forest-middle",
+      "path": "assets/backgrounds/forest-middle.png",
+      "size": [
+        480,
+        270
+      ],
+      "opaque": 47806,
+      "transparent": 81794,
+      "semi": 0,
+      "bbox": [
+        0,
+        112,
+        479,
+        269
+      ],
+      "colors": 20423,
+      "issues": [],
+      "seamMismatchRows": 0
+    },
+    {
+      "id": "forest-near",
+      "path": "assets/backgrounds/forest-near.png",
+      "size": [
+        480,
+        270
+      ],
+      "opaque": 40228,
+      "transparent": 89372,
+      "semi": 0,
+      "bbox": [
+        0,
+        104,
+        479,
+        269
+      ],
+      "colors": 19338,
+      "issues": [],
+      "seamMismatchRows": 0
+    },
+    {
+      "id": "forest-ground",
+      "path": "assets/terrain/forest-tiles.png",
+      "size": [
+        256,
+        128
+      ],
+      "opaque": 19116,
+      "transparent": 13652,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        255,
+        125
+      ],
+      "colors": 30,
+      "issues": []
+    },
+    {
+      "id": "projectile",
+      "path": "assets/effects/projectile.png",
+      "size": [
+        192,
+        24
+      ],
+      "opaque": 1329,
+      "transparent": 3279,
+      "semi": 0,
+      "bbox": [
+        2,
+        5,
+        188,
+        18
+      ],
+      "colors": 6,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          2,
+          5,
+          44,
+          18
+        ],
+        [
+          3,
+          5,
+          44,
+          18
+        ],
+        [
+          4,
+          5,
+          44,
+          18
+        ],
+        [
+          5,
+          5,
+          44,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "cast-flash",
+      "path": "assets/effects/cast-flash.png",
+      "size": [
+        192,
+        48
+      ],
+      "opaque": 320,
+      "transparent": 8896,
+      "semi": 0,
+      "bbox": [
+        15,
+        4,
+        181,
+        45
+      ],
+      "colors": 4,
+      "issues": [],
+      "frameCount": 4,
+      "distinctFrames": 4,
+      "frameBounds": [
+        [
+          15,
+          14,
+          35,
+          34
+        ],
+        [
+          7,
+          9,
+          41,
+          41
+        ],
+        [
+          2,
+          4,
+          43,
+          45
+        ],
+        [
+          9,
+          9,
+          37,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "impact",
+      "path": "assets/effects/impact.png",
+      "size": [
+        288,
+        48
+      ],
+      "opaque": 711,
+      "transparent": 13113,
+      "semi": 0,
+      "bbox": [
+        18,
+        3,
+        280,
+        44
+      ],
+      "colors": 5,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          18,
+          18,
+          30,
+          29
+        ],
+        [
+          12,
+          12,
+          36,
+          35
+        ],
+        [
+          7,
+          6,
+          41,
+          41
+        ],
+        [
+          3,
+          3,
+          45,
+          44
+        ],
+        [
+          5,
+          6,
+          43,
+          41
+        ],
+        [
+          8,
+          8,
+          40,
+          39
+        ]
+      ]
+    },
+    {
+      "id": "ultimate-beam",
+      "path": "assets/effects/ultimate-beam.png",
+      "size": [
+        1280,
+        64
+      ],
+      "opaque": 23971,
+      "transparent": 57949,
+      "semi": 0,
+      "bbox": [
+        0,
+        4,
+        1202,
+        58
+      ],
+      "colors": 5,
+      "issues": [],
+      "frameCount": 8,
+      "distinctFrames": 8,
+      "frameBounds": [
+        [
+          0,
+          20,
+          36,
+          42
+        ],
+        [
+          0,
+          16,
+          60,
+          46
+        ],
+        [
+          0,
+          10,
+          105,
+          52
+        ],
+        [
+          0,
+          4,
+          150,
+          58
+        ],
+        [
+          0,
+          5,
+          155,
+          57
+        ],
+        [
+          0,
+          10,
+          155,
+          52
+        ],
+        [
+          0,
+          16,
+          130,
+          46
+        ],
+        [
+          0,
+          22,
+          82,
+          40
+        ]
+      ]
+    },
+    {
+      "id": "enemy-shot",
+      "path": "assets/effects/enemy-shot.png",
+      "size": [
+        96,
+        24
+      ],
+      "opaque": 910,
+      "transparent": 1394,
+      "semi": 0,
+      "bbox": [
+        4,
+        3,
+        95,
+        21
+      ],
+      "colors": 5,
+      "issues": [
+        "duplicate frame"
+      ],
+      "frameCount": 4,
+      "distinctFrames": 2,
+      "frameBounds": [
+        [
+          4,
+          4,
+          23,
+          20
+        ],
+        [
+          3,
+          3,
+          23,
+          21
+        ],
+        [
+          4,
+          4,
+          23,
+          20
+        ],
+        [
+          3,
+          3,
+          23,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "dust",
+      "path": "assets/effects/dust.png",
+      "size": [
+        192,
+        32
+      ],
+      "opaque": 301,
+      "transparent": 5843,
+      "semi": 0,
+      "bbox": [
+        9,
+        16,
+        182,
+        28
+      ],
+      "colors": 3,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          9,
+          21,
+          19,
+          28
+        ],
+        [
+          6,
+          20,
+          20,
+          27
+        ],
+        [
+          5,
+          20,
+          20,
+          26
+        ],
+        [
+          2,
+          18,
+          21,
+          26
+        ],
+        [
+          1,
+          17,
+          21,
+          26
+        ],
+        [
+          0,
+          16,
+          22,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "pickup-sparkle",
+      "path": "assets/effects/pickup-sparkle.png",
+      "size": [
+        192,
+        32
+      ],
+      "opaque": 382,
+      "transparent": 5762,
+      "semi": 0,
+      "bbox": [
+        10,
+        2,
+        191,
+        29
+      ],
+      "colors": 3,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          10,
+          9,
+          23,
+          22
+        ],
+        [
+          8,
+          7,
+          25,
+          24
+        ],
+        [
+          7,
+          6,
+          26,
+          25
+        ],
+        [
+          6,
+          5,
+          28,
+          27
+        ],
+        [
+          5,
+          4,
+          29,
+          27
+        ],
+        [
+          4,
+          2,
+          31,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "hsk-coin",
+      "path": "assets/collectibles/hsk-coin.png",
+      "size": [
+        144,
+        24
+      ],
+      "opaque": 1272,
+      "transparent": 2184,
+      "semi": 0,
+      "bbox": [
+        2,
+        2,
+        140,
+        21
+      ],
+      "colors": 10,
+      "issues": [],
+      "frameCount": 6,
+      "distinctFrames": 6,
+      "frameBounds": [
+        [
+          2,
+          2,
+          21,
+          21
+        ],
+        [
+          4,
+          2,
+          19,
+          21
+        ],
+        [
+          8,
+          2,
+          15,
+          21
+        ],
+        [
+          9,
+          2,
+          14,
+          21
+        ],
+        [
+          6,
+          2,
+          17,
+          21
+        ],
+        [
+          3,
+          2,
+          20,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "crystal",
+      "path": "assets/collectibles/crystal.png",
+      "size": [
+        96,
+        24
+      ],
+      "opaque": 820,
+      "transparent": 1484,
+      "semi": 0,
+      "bbox": [
+        5,
+        1,
+        94,
+        22
+      ],
+      "colors": 6,
+      "issues": [
+        "duplicate frame"
+      ],
+      "frameCount": 4,
+      "distinctFrames": 3,
+      "frameBounds": [
+        [
+          5,
+          2,
+          21,
+          21
+        ],
+        [
+          5,
+          1,
+          22,
+          20
+        ],
+        [
+          5,
+          2,
+          21,
+          21
+        ],
+        [
+          5,
+          3,
+          22,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "heart",
+      "path": "assets/collectibles/heart.png",
+      "size": [
+        96,
+        24
+      ],
+      "opaque": 868,
+      "transparent": 1436,
+      "semi": 0,
+      "bbox": [
+        3,
+        2,
+        93,
+        20
+      ],
+      "colors": 5,
+      "issues": [
+        "duplicate frame"
+      ],
+      "frameCount": 4,
+      "distinctFrames": 3,
+      "frameBounds": [
+        [
+          3,
+          3,
+          21,
+          19
+        ],
+        [
+          3,
+          2,
+          21,
+          18
+        ],
+        [
+          3,
+          3,
+          21,
+          19
+        ],
+        [
+          3,
+          4,
+          21,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "shield",
+      "path": "assets/collectibles/shield.png",
+      "size": [
+        96,
+        24
+      ],
+      "opaque": 1024,
+      "transparent": 1280,
+      "semi": 0,
+      "bbox": [
+        3,
+        1,
+        93,
+        22
+      ],
+      "colors": 5,
+      "issues": [
+        "duplicate frame"
+      ],
+      "frameCount": 4,
+      "distinctFrames": 3,
+      "frameBounds": [
+        [
+          3,
+          2,
+          21,
+          21
+        ],
+        [
+          3,
+          1,
+          21,
+          20
+        ],
+        [
+          3,
+          2,
+          21,
+          21
+        ],
+        [
+          3,
+          3,
+          21,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "logo",
+      "path": "assets/ui/logo.png",
+      "size": [
+        384,
+        144
+      ],
+      "opaque": 25181,
+      "transparent": 30115,
+      "semi": 0,
+      "bbox": [
+        30,
+        2,
+        352,
+        143
+      ],
+      "colors": 12,
+      "issues": []
+    },
+    {
+      "id": "panel",
+      "path": "assets/ui/panel.png",
+      "size": [
+        64,
+        64
+      ],
+      "opaque": 3983,
+      "transparent": 113,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        63,
+        63
+      ],
+      "colors": 7,
+      "issues": []
+    },
+    {
+      "id": "button-primary",
+      "path": "assets/ui/button-primary.png",
+      "size": [
+        96,
+        32
+      ],
+      "opaque": 3011,
+      "transparent": 61,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        95,
+        31
+      ],
+      "colors": 5,
+      "issues": []
+    },
+    {
+      "id": "button-secondary",
+      "path": "assets/ui/button-secondary.png",
+      "size": [
+        96,
+        32
+      ],
+      "opaque": 3011,
+      "transparent": 61,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        95,
+        31
+      ],
+      "colors": 5,
+      "issues": []
+    },
+    {
+      "id": "button-pressed",
+      "path": "assets/ui/button-pressed.png",
+      "size": [
+        96,
+        32
+      ],
+      "opaque": 3011,
+      "transparent": 61,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        95,
+        31
+      ],
+      "colors": 5,
+      "issues": []
+    },
+    {
+      "id": "banner",
+      "path": "assets/ui/banner.png",
+      "size": [
+        192,
+        48
+      ],
+      "opaque": 9131,
+      "transparent": 85,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        191,
+        47
+      ],
+      "colors": 6,
+      "issues": []
+    },
+    {
+      "id": "avatar",
+      "path": "assets/ui/avatar.png",
+      "size": [
+        48,
+        48
+      ],
+      "opaque": 1280,
+      "transparent": 1024,
+      "semi": 0,
+      "bbox": [
+        3,
+        9,
+        44,
+        43
+      ],
+      "colors": 55,
+      "issues": []
+    },
+    {
+      "id": "hud-heart-full",
+      "path": "assets/ui/hud-heart-full.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 217,
+      "transparent": 359,
+      "semi": 0,
+      "bbox": [
+        3,
+        3,
+        21,
+        19
+      ],
+      "colors": 5,
+      "issues": []
+    },
+    {
+      "id": "hud-heart-empty",
+      "path": "assets/ui/hud-heart-empty.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 217,
+      "transparent": 359,
+      "semi": 0,
+      "bbox": [
+        3,
+        3,
+        21,
+        19
+      ],
+      "colors": 4,
+      "issues": []
+    },
+    {
+      "id": "hud-energy",
+      "path": "assets/ui/hud-energy.png",
+      "size": [
+        128,
+        16
+      ],
+      "opaque": 2035,
+      "transparent": 13,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        127,
+        15
+      ],
+      "colors": 6,
+      "issues": []
+    },
+    {
+      "id": "icon-settings",
+      "path": "assets/ui/icon-settings.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 276,
+      "transparent": 300,
+      "semi": 0,
+      "bbox": [
+        2,
+        2,
+        21,
+        21
+      ],
+      "colors": 3,
+      "issues": []
+    },
+    {
+      "id": "icon-pause",
+      "path": "assets/ui/icon-pause.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 160,
+      "transparent": 416,
+      "semi": 0,
+      "bbox": [
+        5,
+        4,
+        18,
+        19
+      ],
+      "colors": 2,
+      "issues": []
+    },
+    {
+      "id": "icon-sound",
+      "path": "assets/ui/icon-sound.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 125,
+      "transparent": 451,
+      "semi": 0,
+      "bbox": [
+        3,
+        4,
+        21,
+        19
+      ],
+      "colors": 2,
+      "issues": []
+    },
+    {
+      "id": "icon-muted",
+      "path": "assets/ui/icon-muted.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 143,
+      "transparent": 433,
+      "semi": 0,
+      "bbox": [
+        3,
+        4,
+        21,
+        19
+      ],
+      "colors": 2,
+      "issues": []
+    },
+    {
+      "id": "icon-home",
+      "path": "assets/ui/icon-home.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 231,
+      "transparent": 345,
+      "semi": 0,
+      "bbox": [
+        4,
+        2,
+        20,
+        20
+      ],
+      "colors": 3,
+      "issues": []
+    },
+    {
+      "id": "icon-trophy",
+      "path": "assets/ui/icon-trophy.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 198,
+      "transparent": 378,
+      "semi": 0,
+      "bbox": [
+        4,
+        3,
+        19,
+        21
+      ],
+      "colors": 5,
+      "issues": []
+    },
+    {
+      "id": "icon-lock",
+      "path": "assets/ui/icon-lock.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 228,
+      "transparent": 348,
+      "semi": 0,
+      "bbox": [
+        5,
+        2,
+        18,
+        20
+      ],
+      "colors": 3,
+      "issues": []
+    },
+    {
+      "id": "keycap",
+      "path": "assets/ui/keycap.png",
+      "size": [
+        32,
+        32
+      ],
+      "opaque": 983,
+      "transparent": 41,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        31,
+        31
+      ],
+      "colors": 5,
+      "issues": []
+    },
+    {
+      "id": "hud-hsk",
+      "path": "assets/ui/hud-hsk.png",
+      "size": [
+        24,
+        24
+      ],
+      "opaque": 316,
+      "transparent": 260,
+      "semi": 0,
+      "bbox": [
+        2,
+        2,
+        21,
+        21
+      ],
+      "colors": 9,
+      "issues": []
+    },
+    {
+      "id": "intro-flight",
+      "path": "assets/intro/01-flight.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 123754,
+      "issues": []
+    },
+    {
+      "id": "intro-cockpit",
+      "path": "assets/intro/02-cockpit.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 102807,
+      "issues": []
+    },
+    {
+      "id": "intro-storm",
+      "path": "assets/intro/03-storm.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 100613,
+      "issues": []
+    },
+    {
+      "id": "intro-hsk-scatter",
+      "path": "assets/intro/04-hsk-scatter.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 121464,
+      "issues": []
+    },
+    {
+      "id": "intro-landing",
+      "path": "assets/intro/05-landing.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 140489,
+      "issues": []
+    },
+    {
+      "id": "intro-forest-discovery",
+      "path": "assets/intro/06-forest-discovery.png",
+      "size": [
+        960,
+        540
+      ],
+      "opaque": 518400,
+      "transparent": 0,
+      "semi": 0,
+      "bbox": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "colors": 126407,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+:root{font-family:Tahoma,Arial,sans-serif;color:#f3e4ff;background:#1b142c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1100px;margin-inline:auto}
+header p{color:#c6b5dc;line-height:1.6}.eyebrow{letter-spacing:2px;font-size:12px;color:#efcc80}h1{font-size:clamp(22px,4vw,34px);margin:8px 0}h2{font-size:18px}
+#game{width:100%;max-width:964px;aspect-ratio:16/9;background:#241a3e;border:2px solid #8154a7}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+button,select{font:inherit;border:2px solid #9e7ab8;padding:10px 14px;background:#422d66;color:#f5e7ff;border-radius:0;cursor:pointer;min-height:44px}
+button:hover{background:#584079}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd66b;outline-offset:3px}
+button:disabled{opacity:.5;cursor:wait}label{display:flex;align-items:center;gap:8px;min-height:44px}input{max-width:120px;accent-color:#ffd66b}.notes{line-height:1.65;background:#2c2142;border:1px solid #694b83;padding:12px 18px}output{min-width:48px}
+@media(max-width:600px){body{padding:14px}.controls{gap:8px}button{font-size:14px;padding:8px}.notes{font-size:14px}}

@@ -1,0 +1,68 @@
+{
+  "target": "http://127.0.0.1:5173",
+  "browser": "159.0.4402.78",
+  "testedAt": "2026-12-26T19:21:14.391Z",
+  "pages": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 720,
+      "assertions": [
+        "pause",
+        "next",
+        "previous",
+        "background",
+        "fps",
+        "resume",
+        "no-horizontal-overflow"
+      ],
+      "errors": []
+    },
+    {
+      "name": "desktop-large",
+      "width": 1920,
+      "height": 1080,
+      "assertions": [
+        "pause",
+        "next",
+        "previous",
+        "background",
+        "fps",
+        "resume",
+        "no-horizontal-overflow"
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile-landscape",
+      "width": 844,
+      "height": 390,
+      "assertions": [
+        "pause",
+        "next",
+        "previous",
+        "background",
+        "fps",
+        "resume",
+        "no-horizontal-overflow"
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile-portrait",
+      "width": 390,
+      "height": 844,
+      "assertions": [
+        "pause",
+        "next",
+        "previous",
+        "background",
+        "fps",
+        "resume",
+        "no-horizontal-overflow"
+      ],
+      "errors": []
+    }
+  ],
+  "errors": []
+}

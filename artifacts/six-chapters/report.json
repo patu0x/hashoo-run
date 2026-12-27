@@ -1,0 +1,47 @@
+{
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "maps": [
+        "forest",
+        "ruins",
+        "cave",
+        "swamp",
+        "forge",
+        "observatory"
+      ]
+    },
+    {
+      "name": "Giáp Lửa",
+      "health": 64,
+      "attacks": [
+        "Cú đấm",
+        "Ba cột lửa"
+      ],
+      "result": "25 HSK · free"
+    },
+    {
+      "name": "Giám Tinh",
+      "health": 100,
+      "attacks": [
+        "Đạn cao",
+        "Song tuyến"
+      ],
+      "result": "25 HSK · free"
+    },
+    {
+      "name": "Guardian Cổ Đại",
+      "health": 74,
+      "attacks": [
+        "Sóng đất",
+        "Đá trồi",
+        "Đạn cao"
+      ],
+      "result": "25 HSK · free"
+    },
+    {
+      "mobile": "844×390, selected swamp and no horizontal overflow"
+    }
+  ],
+  "errors": []
+}

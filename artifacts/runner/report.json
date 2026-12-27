@@ -1,0 +1,48 @@
+{
+  "browser": "159.0.4402.78",
+  "target": "http://127.0.0.1:5173/",
+  "testedAt": "2026-12-27T02:25:34.492Z",
+  "checks": [
+    {
+      "name": "No attacks, pickups and pause",
+      "record": {
+        "id": "cdc6db79-4513-4783-ab11-0a8508cfd57a",
+        "nickname": "Hashoo",
+        "hskCollected": 8,
+        "distance": 103,
+        "kills": 0,
+        "bossKills": 0,
+        "maxCombo": 0,
+        "completedAt": "2026-12-27T02:25:50.465Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Attack, retry, ranking and reload",
+      "record": {
+        "id": "da76edb4-5e59-471f-964c-10773e2d0f20",
+        "nickname": "Hashoo",
+        "hskCollected": 18,
+        "distance": 157,
+        "kills": 2,
+        "bossKills": 0,
+        "maxCombo": 2,
+        "completedAt": "2026-12-27T02:26:04.765Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Mobile landscape touch and pause",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "name": "Mobile portrait touch and pause",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "errors": []
+}

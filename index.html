@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#241a3e" />
+    <link rel="icon" href="data:," />
+    <title>Hashoo Run</title>
+  </head>
+  <body>
+    <main id="runner" aria-label="Hashoo Run">
+      <div id="stage" tabindex="-1">
+        <div id="game" aria-hidden="true"></div>
+        <div id="hud" hidden>
+          <div class="vitals">
+            <img id="avatar" alt="" />
+            <div class="meters">
+              <div class="meter"><label for="health">Máu</label><output id="health-value">100 / 100 HP</output><progress id="health" value="100" max="100"></progress></div>
+              <div class="meter"><label for="energy">Năng lượng</label><output id="energy-value" aria-label="Năng lượng còn lại"></output><progress id="energy" value="0" max="100"></progress></div>
+            </div>
+          </div>
+          <div class="counter"><img class="hsk-icon" alt="" /><div><span>HSK thu hồi</span><output id="hsk" aria-label="HSK thu hồi">0000</output></div></div>
+          <div class="run-tools"><div class="distance-card"><span>Quãng đường</span><output id="distance" aria-label="Quãng đường">0 m</output></div><button id="pause" type="button" aria-label="Tạm dừng"><img id="pause-icon" alt="" /></button></div>
+          <div id="chapter-name" aria-live="polite"></div>
+          <div id="boss-hud" hidden><strong id="boss-name"></strong><progress id="boss-health" value="0" max="1" aria-label="Máu boss"></progress><output id="boss-callout"></output><progress id="boss-windup" max="1" aria-label="Thời gian trước đòn boss" hidden></progress></div>
+        </div>
+        <div id="screen" class="overlay"><p role="status">Đang tải rừng cổ…</p></div>
+      </div>
+      <div id="touch" hidden aria-label="Điều khiển cảm ứng">
+        <div class="move-keys">
+          <button type="button" data-action="left" aria-label="Sang trái">←</button><button type="button" data-action="right" aria-label="Sang phải">→</button>
+          <button type="button" data-action="duck">Cúi</button>
+        </div>
+        <div class="combat-keys">
+          <button type="button" data-action="jump">Nhảy</button><button type="button" data-action="melee">Đánh</button>
+          <button type="button" data-action="cast">Chưởng</button><button type="button" data-action="ultimate" aria-label="Tuyệt chiêu">Chiêu</button>
+        </div>
+      </div>
+      <p id="rotate">Xoay ngang để nhìn đường chạy rõ hơn.</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

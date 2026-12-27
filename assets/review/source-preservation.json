@@ -1,0 +1,16 @@
+{
+  "unchanged_original_files": 331,
+  "unchanged_code_config_test_files": 18,
+  "changed_existing_files": [
+    "assets/audit-report.json",
+    "ASSET_AUDIT.md",
+    "design/ASSET_MANIFEST.json",
+    "STATUS.md"
+  ],
+  "missing_original_files_after_exclusions": [],
+  "excluded_directories": [
+    ".git",
+    "dist",
+    "node_modules"
+  ]
+}

@@ -1,0 +1,11 @@
+Nếu Hashoo Run đã được Codex triển khai từ kit v1, hãy copy các tài liệu v2 vào workspace và gửi prompt này:
+
+Hãy cập nhật Hashoo Run thành Hashoo Run: The Lost HSK. Đọc design/INTRO_STORY.md, design/HSK_SCORING.md, design/ASSET_MANIFEST.json mới nhất, design/hsk-reference.webp và assets/source/intro-storyboard-source.png. Giữ tất cả gameplay và bố cục pixel art đã thống nhất, không tạo lại dự án từ đầu. Chú ý ảnh concept v1 vẫn có SCORE và coin vàng chỉ vì là ảnh tham chiếu cũ: không sử dụng các chi tiết này nữa.
+
+1. Thêm IntroScene 6 cảnh ~24 giây theo câu chuyện máy bay gặp bão, rương HSK rơi, Hashoo hạ cánh khẩn cấp và bắt đầu hành trình. Thêm nút Bỏ qua và Xem lại câu chuyện. Intro chỉ chạy lần đầu, không ép xem sau game over. Nếu có intro animatic MP4, dùng làm tham chiếu nhịp/timing; ưu tiên dựng scene chuyển động bằng tài nguyên game và không đánh dấu animatic là animation hoàn chỉnh.
+2. Thiết kế/tạo sprite HSK pixel art mặt đen, viền bạc, ký hiệu H trắng đúng mẫu user. Thay coin vàng và SCORE bằng icon HSK và số lượng trên HUD. Kết quả và xếp hạng theo HSK nhặt được.
+3. HSK là điểm collectible duy nhất: 1 đồng nhặt = 1 HSK. Không cộng theo quãng đường hoặc kill; quái thường/elite/boss rơi các nhóm 3/8/25 đồng theo config. Chỉ coin thực sự nhặt mới tính. Combo thống kê, crystal tăng năng lượng riêng.
+4. Chuyển lưu trữ local sang schema v2 hskCollected. Không chuyển số score v1 sang HSK, không fake global ranking hoặc liên hệ token thật.
+5. Chạy test từ HSK_SCORING.md và ACCEPTANCE_TESTS.md; cập nhật README/STATUS để phản ánh chức năng thật. Nếu artwork chưa đủ, ghi rõ những gì còn thiếu.
+
+Hãy phát triển và test từng chức năng chứ không chỉ thay tên điểm trong UI.

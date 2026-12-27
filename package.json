@@ -1,0 +1,27 @@
+{
+  "name": "hashoo-run",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "audit:assets": "node tools/audit-assets.mjs",
+    "check:assets": "node tools/check-assets.mjs mvp",
+    "prepare:run": "node tools/prepare-run.mjs",
+    "test:browser": "node tools/preview-smoke.mjs",
+    "test:runner": "node tools/runner-smoke.mjs",
+    "test:expansion": "node tools/expansion-smoke.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.0",
+    "sharp": "^0.35.6",
+    "typescript": "~5.8.3",
+    "vite": "^6.1.0"
+  }
+}

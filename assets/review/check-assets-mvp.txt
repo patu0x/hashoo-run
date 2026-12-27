@@ -1,0 +1,69 @@
+
+> hashoo-run@0.2.0 check:assets
+> node tools/check-assets.mjs mvp
+
+FOUND    assets/characters/hashoo-idle.png
+FOUND    assets/characters/hashoo-run.png
+FOUND    assets/characters/hashoo-jump.png
+FOUND    assets/characters/hashoo-land.png
+FOUND    assets/characters/hashoo-duck.png
+FOUND    assets/characters/hashoo-cast-run.png
+FOUND    assets/characters/hashoo-cast-air.png
+FOUND    assets/characters/hashoo-ultimate.png
+FOUND    assets/characters/hashoo-hit.png
+FOUND    assets/characters/hashoo-defeat.png
+FOUND    assets/characters/hashoo-menu-idle.png
+FOUND    assets/enemies/mushroom-move.png
+FOUND    assets/enemies/mushroom-hit.png
+FOUND    assets/enemies/mushroom-death.png
+FOUND    assets/enemies/slime-move.png
+FOUND    assets/enemies/slime-hit.png
+FOUND    assets/enemies/slime-death.png
+FOUND    assets/enemies/void-eye-move.png
+FOUND    assets/enemies/void-eye-attack.png
+FOUND    assets/enemies/void-eye-hit.png
+FOUND    assets/enemies/void-eye-death.png
+FOUND    assets/backgrounds/menu-world.png
+FOUND    assets/backgrounds/forest-far.png
+FOUND    assets/backgrounds/forest-middle.png
+FOUND    assets/backgrounds/forest-near.png
+FOUND    assets/terrain/forest-tiles.png
+FOUND    assets/effects/projectile.png
+FOUND    assets/effects/cast-flash.png
+FOUND    assets/effects/impact.png
+FOUND    assets/effects/ultimate-beam.png
+FOUND    assets/effects/enemy-shot.png
+FOUND    assets/effects/dust.png
+FOUND    assets/effects/pickup-sparkle.png
+FOUND    assets/collectibles/hsk-coin.png
+FOUND    assets/collectibles/crystal.png
+FOUND    assets/collectibles/heart.png
+FOUND    assets/collectibles/shield.png
+FOUND    assets/ui/logo.png
+FOUND    assets/ui/panel.png
+FOUND    assets/ui/button-primary.png
+FOUND    assets/ui/button-secondary.png
+FOUND    assets/ui/button-pressed.png
+FOUND    assets/ui/banner.png
+FOUND    assets/ui/avatar.png
+FOUND    assets/ui/hud-heart-full.png
+FOUND    assets/ui/hud-heart-empty.png
+FOUND    assets/ui/hud-energy.png
+FOUND    assets/ui/icon-settings.png
+FOUND    assets/ui/icon-pause.png
+FOUND    assets/ui/icon-sound.png
+FOUND    assets/ui/icon-muted.png
+FOUND    assets/ui/icon-home.png
+FOUND    assets/ui/icon-trophy.png
+FOUND    assets/ui/icon-lock.png
+FOUND    assets/ui/keycap.png
+FOUND    assets/ui/hud-hsk.png
+FOUND    assets/intro/01-flight.png
+FOUND    assets/intro/02-cockpit.png
+FOUND    assets/intro/03-storm.png
+FOUND    assets/intro/04-hsk-scatter.png
+FOUND    assets/intro/05-landing.png
+FOUND    assets/intro/06-forest-discovery.png
+
+Stage: mvp | Found: 62 | Missing: 0 | Invalid: 0
+PNG header check only. Visual inspection, frame registration, alpha quality and licensing still required.

@@ -1,0 +1,72 @@
+{
+  "status": "candidate",
+  "notes": "Extra layer art outside 62 MVP manifest; static shot bases still need scene integration.",
+  "layers": [
+    {
+      "id": "plane",
+      "path": "assets/intro/layers/plane.png",
+      "width": 360,
+      "height": 170,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "note": "Independent cutscene prop; placement and motion in IntroScene pending."
+    },
+    {
+      "id": "propeller",
+      "path": "assets/intro/layers/propeller.png",
+      "width": 96,
+      "height": 192,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "note": "Rotate around center hub; confirm pivot visually."
+    },
+    {
+      "id": "clouds",
+      "path": "assets/intro/layers/clouds.png",
+      "width": 320,
+      "height": 160,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "note": "Independent cutscene prop; placement and motion in IntroScene pending."
+    },
+    {
+      "id": "storm",
+      "path": "assets/intro/layers/storm.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "note": "Independent cutscene prop; placement and motion in IntroScene pending."
+    },
+    {
+      "id": "hsk-scatter",
+      "path": "assets/intro/layers/hsk-scatter.png",
+      "width": 256,
+      "height": 256,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "note": "Independent cutscene prop; placement and motion in IntroScene pending."
+    },
+    {
+      "id": "hashoo",
+      "path": "assets/intro/layers/hashoo.png",
+      "width": 192,
+      "height": 192,
+      "origin": [
+        0.5,
+        0.5
+      ],
+      "note": "Independent cutscene prop; placement and motion in IntroScene pending."
+    }
+  ]
+}

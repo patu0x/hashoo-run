@@ -1,0 +1,88 @@
+{
+  "source": "assets/source/hashoo-run-generated-v1.png",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "candidate": "assets/review/hashoo-run-candidate.png",
+  "productionPath": "assets/characters/hashoo-run.png",
+  "approved": false,
+  "grid": [
+    8,
+    1
+  ],
+  "frameSize": [
+    64,
+    64
+  ],
+  "scale": 0.1951219512195122,
+  "baseline": 58,
+  "opaqueColorCount": 10021,
+  "boxes": [
+    {
+      "frame": 0,
+      "left": 21,
+      "top": 251,
+      "width": 237,
+      "height": 232,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 1,
+      "left": 295,
+      "top": 239,
+      "width": 236,
+      "height": 244,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 2,
+      "left": 568,
+      "top": 226,
+      "width": 235,
+      "height": 235,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 3,
+      "left": 839,
+      "top": 237,
+      "width": 228,
+      "height": 246,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 4,
+      "left": 1110,
+      "top": 254,
+      "width": 228,
+      "height": 229,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 5,
+      "left": 1384,
+      "top": 241,
+      "width": 229,
+      "height": 242,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 6,
+      "left": 1653,
+      "top": 226,
+      "width": 231,
+      "height": 228,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 7,
+      "left": 1926,
+      "top": 245,
+      "width": 228,
+      "height": 238,
+      "touchesCellEdge": false
+    }
+  ],
+  "warning": "Fixed grid and threshold alpha only. Cell-edge contact can mean clipped artwork; visual gait/identity review required. Not imported as production."
+}

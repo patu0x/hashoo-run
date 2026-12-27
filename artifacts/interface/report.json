@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "First ranked play starts intro; Skip starts with 0 HSK; later play starts immediately.",
+    "Six shots and captions return to menu after 24399ms.",
+    "Gameplay shows boss telegraphs and a completed free attempt shows its HSK results.",
+    "Landscape menu fits and starts free play by touch."
+  ],
+  "errors": []
+}

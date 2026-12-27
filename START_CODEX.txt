@@ -1,0 +1,16 @@
+Hãy phát triển dự án HASHOO RUN trong thư mục hiện tại. Đây là bộ tài liệu đã chuẩn bị sẵn, không phải yêu cầu tự sáng tạo lại phong cách.
+
+BẮT BUỘC: đọc AGENTS.md, tải router skill của Gamedev Agent Skills nếu đã cài, sau đó chọn các skill liên quan. Mở và phân tích chính xác design/concept.png và design/character-original.png. Đọc toàn bộ GAME_DESIGN.md, ART_DIRECTION.md, ASSET_MANIFEST.json, ASSET_PROMPTS.md, ACCEPTANCE_TESTS.md, INTRO_STORY.md và HSK_SCORING.md. Đọc HSK_SCORING.md như nguồn quy tắc ưu tiên cao nhất cho tính điểm, HUD, results, leaderboards và lưu trữ.
+
+Mục tiêu: game Endless Runner + Action Combat pixel art 2D chất lượng cao, giao diện tiếng Việt giống định hướng concept, Hashoo chạy tự động, có nhảy/cúi/chưởng/tuyệt chiêu, quái thường/quái bay/boss, thu hồi HSK (thay hoàn toàn điểm số) và bảng xếp hạng HSK. Dùng Phaser 3 + TypeScript + Vite. Không sao chép trò chơi có sẵn.
+
+Bước đầu tiên hãy làm trực tiếp trong workspace:
+1. Viết PLAN.md gồm kiến trúc game, các scene, cách xử lý vật lý và điểm số, danh sách asset có/thiếu và các mốc triển khai.
+2. Kiểm tra assets/source/ và assets/ theo manifest. Nếu có khả năng tạo ảnh thì dùng prompt riêng cho từng asset, kiểm tra lại sprite sheet rồi nhập vào đúng path. Nếu không có, ghi danh sách thiếu với kích thước / số frame / mẫu hình và nói rõ cho tôi cần bổ sung gì. Không vẽ hình khối xấu giả làm art cuối, không lấy ảnh concept làm ảnh nền nguyên khung.
+3. Triển khai lần lượt vertical slice, menu + intro 24s có Bỏ qua + gameplay + pause + kết quả + leaderboard local + hướng dẫn + settings; bổ sung bộ sưu tập và boss sau khi core loop ổn. Các nút thực sự hoạt động. Chỉ dùng dữ liệu local thật, không fake online.
+4. Chạy npm build/test, khởi động game và kiểm tra bằng trình duyệt nếu công cụ có sẵn. Kiểm tra màn PC/mobile, chụp từng màn để đối chiếu concept; sửa đến khi đạt tiêu chí. Ghi STATUS.md trung thực và cập nhật README với cách chạy.
+5. Dừng ở bước cần hỏi tôi khi thiếu asset quan trọng hoặc cần dịch vụ trả phí/account. Không kết luận hoàn thiện khi còn placeholder hoặc thiếu kiểm thử.
+
+Bắt đầu luôn từ bước phân tích và kế hoạch; sau đó tiến hành triển khai nếu đủ điều kiện. Hãy ưu tiên đồ họa đẹp, nhân vật đúng Hashoo, quái pixel chi tiết, animation mượt, giao diện đồng nhất và gameplay có cảm giác chiến đấu tốt.
+
+INTRO: Dùng storyboard nguồn và hình HSK thật trong design/ để dựng cutscene pixel art 6 shot với camera, cánh quạt, mây, bão năng lượng, HSK rơi và Hashoo bước ra rừng. Không sử dụng mẫu score/coin vàng trong concept cũ. Khi vào game, mỗi HSK nhặt được +1, distance không cộng, quái chỉ rơi coin và không cộng trực tiếp. Bảng xếp hạng theo số HSK thu hồi.

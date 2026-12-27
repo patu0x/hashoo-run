@@ -1,0 +1,72 @@
+{
+  "source": "assets/source/guardian-poses-generated-v1.png",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "candidate": "assets/bosses/guardian-poses.png",
+  "productionPath": "assets/bosses/guardian-poses.png",
+  "approved": false,
+  "grid": [
+    6,
+    1
+  ],
+  "frameSize": [
+    128,
+    128
+  ],
+  "scale": 0.332378223495702,
+  "baseline": 120,
+  "preQuantizationOpaqueColorCount": 24948,
+  "boxes": [
+    {
+      "frame": 0,
+      "left": 20,
+      "top": 256,
+      "width": 323,
+      "height": 234,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 1,
+      "left": 385,
+      "top": 218,
+      "width": 306,
+      "height": 270,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 2,
+      "left": 720,
+      "top": 260,
+      "width": 349,
+      "height": 231,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 3,
+      "left": 1088,
+      "top": 238,
+      "width": 346,
+      "height": 248,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 4,
+      "left": 1463,
+      "top": 256,
+      "width": 317,
+      "height": 235,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 5,
+      "left": 1824,
+      "top": 351,
+      "width": 330,
+      "height": 140,
+      "touchesCellEdge": false
+    }
+  ],
+  "warning": "Candidate sheet. Review movement, identity and anchor in the game before final approval."
+}

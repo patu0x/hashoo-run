@@ -1,0 +1,32 @@
+﻿<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#241a3e" />
+    <link rel="icon" href="data:," />
+    <title>HASHOO RUN — Kiểm định asset</title>
+  </head>
+  <body>
+    <header><p class="eyebrow">HASHOO RUN / XƯỞNG ASSET</p><h1>Kiểm định chuyển động Hashoo</h1>
+      <p>Bản thử kỹ thuật — chưa phải game hoàn chỉnh. Sheet chạy đang chờ duyệt hình ảnh.</p></header>
+    <main>
+      <section aria-label="Xem trước sprite"><div id="game"></div></section>
+      <section class="controls" aria-label="Điều khiển preview">
+        <button id="toggle" type="button">Tạm dừng animation</button>
+        <button id="previous" type="button">Frame trước</button>
+        <button id="next" type="button">Frame sau</button>
+        <label>Tốc độ <input id="fps" type="range" min="1" max="20" value="12" /><output id="fps-value">12 fps</output></label>
+        <label>Nền <select id="background"><option value="checker">Kiểm alpha</option><option value="dark">Tím tối</option><option value="light">Sáng</option></select></label>
+      </section>
+      <section class="notes"><h2>Trạng thái kiểm định</h2><p id="frame-info" role="status">Đang tải sheet ứng viên…</p>
+        <p id="load-error" role="alert" hidden></p>
+        <p>Trái: kích thước gốc 1×. Giữa: phóng nguyên pixel 3×. Hàng dưới: 8 frame tách rời, cùng đường baseline.</p>
+        <p>Không dùng sprite này làm art cuối khi chưa kiểm tra clipping, alpha, độ ổn định trang phục và dáng chạy.</p>
+        <p>Luật game đã chốt: mỗi HSK nhặt được +1; quãng đường, tiêu diệt quái và combo không cộng trực tiếp.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/preview.ts"></script>
+  </body>
+</html>
+

@@ -1,0 +1,41 @@
+{
+  "target": "http://127.0.0.1:5173/",
+  "browser": "159.0.4402.78",
+  "testedAt": "2026-12-27T03:22:45.357Z",
+  "checks": [
+    {
+      "name": "Idle stays at 0, walking into a gap costs hearts, progress saved once",
+      "record": {
+        "id": "0f453ed6-f09c-407c-8547-3e0d9cff5713",
+        "nickname": "Minh",
+        "hskCollected": 2,
+        "distance": 29,
+        "kills": 0,
+        "bossKills": 0,
+        "maxCombo": 0,
+        "completedAt": "2026-12-27T03:23:00.491Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Different names persist, four gaps crossed and gate completed",
+      "record": {
+        "id": "388ddbb3-326c-4d13-9ffd-d7eac848ea81",
+        "nickname": "Linh",
+        "hskCollected": 35,
+        "distance": 287,
+        "kills": 5,
+        "bossKills": 0,
+        "maxCombo": 1,
+        "completedAt": "2026-12-27T03:23:28.950Z",
+        "gameVersion": "0.2.0",
+        "schemaVersion": 2
+      }
+    },
+    {
+      "name": "Landscape touch accepts movement and jump together"
+    }
+  ],
+  "errors": []
+}

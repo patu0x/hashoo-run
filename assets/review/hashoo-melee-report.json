@@ -1,0 +1,72 @@
+{
+  "source": "assets/source/hashoo-melee-generated-v1.png",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "candidate": "assets/characters/hashoo-melee.png",
+  "productionPath": "assets/characters/hashoo-melee.png",
+  "approved": false,
+  "grid": [
+    6,
+    1
+  ],
+  "frameSize": [
+    64,
+    64
+  ],
+  "scale": 0.19081272084805653,
+  "baseline": 58,
+  "preQuantizationOpaqueColorCount": 6563,
+  "boxes": [
+    {
+      "frame": 0,
+      "left": 85,
+      "top": 246,
+      "width": 242,
+      "height": 239,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 1,
+      "left": 433,
+      "top": 246,
+      "width": 238,
+      "height": 238,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 2,
+      "left": 786,
+      "top": 243,
+      "width": 232,
+      "height": 242,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 3,
+      "left": 1125,
+      "top": 247,
+      "width": 283,
+      "height": 237,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 4,
+      "left": 1495,
+      "top": 246,
+      "width": 268,
+      "height": 239,
+      "touchesCellEdge": false
+    },
+    {
+      "frame": 5,
+      "left": 1851,
+      "top": 248,
+      "width": 237,
+      "height": 237,
+      "touchesCellEdge": false
+    }
+  ],
+  "warning": "Candidate sheet. Review movement, identity and anchor in the game before final approval."
+}

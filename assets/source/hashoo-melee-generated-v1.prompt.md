@@ -1,0 +1,7 @@
+# Hashoo melee — nguồn tạo ảnh
+
+Công cụ image_gen tích hợp. Tham chiếu `assets/characters/hashoo-run.png` để giữ sprite pixel và `design/character-original.png` để giữ nhận diện. File nguồn 2172×724. Lệnh `node tools/prepare-run.mjs --melee` tách sáu pose thành sheet 384×64, dùng cùng tỉ lệ nearest, căn chân y=58, alpha nhị phân và giới hạn palette 64 màu. File kiểm tra nằm ở `assets/review/hashoo-melee-report.json`. Đây là bản ứng viên để duyệt trong game.
+
+## Prompt
+
+Game sprite strip for Hashoo Run, six equally spaced small poses across one horizontal row, fully isolated with generous blank gutters and blank outer margins, truly transparent. Image 1 is exact pixel sprite identity, image 2 only mascot identity, not 3D style. Keep same pixel-art round lavender Hashoo with short rounded lobes, blue goggles, brown backpack, white H and short feet. Right-facing three-quarter side view, same body proportions, same feet ground height across poses. Show six distinct frames of a close hand swipe: neutral, draw short hand back, rotate shoulders, lunge hand strongly right, follow-through, return to stance. Bare-handed, no weapon, no magical arc or effect, no shadow, no floor, no lettering besides the white H insignia. Crisp square pixel clusters with deep purple stepped outlines. Source for six 64x64 engine cells, each silhouette 40-48 logical pixels tall. Never place any object between frames.

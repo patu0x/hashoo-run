@@ -1,0 +1,20 @@
+{
+  "target": "http://127.0.0.1:5173/",
+  "browser": "159.0.4402.78",
+  "checks": [
+    {
+      "name": "Guardian attacks seen",
+      "attacks": [
+        "Cú đấm",
+        "Đạn cao",
+        "Sóng đất"
+      ]
+    },
+    {
+      "name": "Guardian defeated from arena entrance fixture",
+      "kingdom": "cave",
+      "health": "100 / 100 HP"
+    }
+  ],
+  "errors": []
+}

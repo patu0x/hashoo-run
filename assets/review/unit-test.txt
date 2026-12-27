@@ -1,0 +1,20 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> hashoo-run@0.2.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ 100m, five coins, duplicate overlaps and stale run IDs obey HSK-only scoring (0.973731ms)
+✔ normal/elite/boss kills only create pickups; missed coins never count (1.199993ms)
+✔ crystal and ultimate energy never invent HSK; spend exactly once (0.242346ms)
+✔ completed run immutable, persisted once, reload preserves record and restart resets (0.583561ms)
+✔ rank by HSK, ties earliest; actual local day/week filters (0.613527ms)
+✔ storage corrupt/denied and invalid records do not create fake rankings (0.412633ms)
+✔ bounded history retains best and recent runs after 1000 completions (488.978087ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 704.599233
